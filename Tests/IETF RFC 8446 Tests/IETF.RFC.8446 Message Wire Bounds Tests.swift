@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 @Suite
 struct `Message wire bounds` {

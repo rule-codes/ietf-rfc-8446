@@ -1,10 +1,10 @@
 import Binary
 import Testing
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 @Suite("RFC 8448 Section 3 byte-exact message parsing")
-struct RFC_8446_RFC8448_Message_Tests {
+struct IETF_RFC_8446_RFC8448_Message_Tests {
 
     @Test
     func `ClientHello parses byte-exactly and re-serializes`() throws {

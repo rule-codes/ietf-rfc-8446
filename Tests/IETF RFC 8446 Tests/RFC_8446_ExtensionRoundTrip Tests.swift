@@ -1,10 +1,10 @@
 import Binary
 import Testing
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 @Suite("RFC 8446 extension payload round-trips")
-struct RFC_8446_ExtensionRoundTrip_Tests {
+struct IETF_RFC_8446_ExtensionRoundTrip_Tests {
 
     @Test
     func `Extension.Data envelope round-trips`() throws {

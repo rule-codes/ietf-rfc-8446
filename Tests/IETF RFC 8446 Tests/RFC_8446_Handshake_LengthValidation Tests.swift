@@ -1,5 +1,5 @@
 import Binary
-import RFC_8446
+import IETF_RFC_8446
 import Testing
 
 enum `IETF.RFC.8446.Handshake.Message Tests` {}

@@ -1,9 +1,9 @@
-import RFC_8446
-import RFC_8446_Standard_Library_Integration
+import IETF_RFC_8446
+import IETF_RFC_8446_Standard_Library_Integration
 import Testing
 
 @Suite("RFC 8446 Extension.Data UInt8 forwarder")
-struct RFC_8446_Extension_Data_UInt8_Tests {
+struct IETF_RFC_8446_Extension_Data_UInt8_Tests {
     @Test
     func `forwarder agrees with primary byte-domain construction`() throws {
         let uint8Data: [UInt8] = [0x00, 0x05, 0x68, 0x65, 0x6C, 0x6C, 0x6F]

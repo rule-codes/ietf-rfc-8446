@@ -1,10 +1,10 @@
 import Binary
 import Testing
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 @Suite("RFC 8446 Key Schedule")
-struct RFC_8446_KeySchedule_Tests {
+struct IETF_RFC_8446_KeySchedule_Tests {
 
     typealias KS = IETF.RFC.`8446`.KeySchedule
 

@@ -12,16 +12,16 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 8446", targets: ["RFC 8446"]),
+        .library(name: "IETF RFC 8446", targets: ["IETF RFC 8446"]),
         .library(
-            name: "RFC 8446 Standard Library Integration",
-            targets: ["RFC 8446 Standard Library Integration"]
+            name: "IETF RFC 8446 Standard Library Integration",
+            targets: ["IETF RFC 8446 Standard Library Integration"]
         ),
     ],
     traits: [
         .trait(
             name: "RFC8446StandardLibraryIntegration",
-            description: "RFC 8446 Standard Library Integration and the dependencies only it needs"
+            description: "IETF RFC 8446 Standard Library Integration and the dependencies only it needs"
         )
     ],
     dependencies: [
@@ -49,7 +49,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 8446",
+            name: "IETF RFC 8446",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
@@ -59,9 +59,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 8446 Standard Library Integration",
+            name: "IETF RFC 8446 Standard Library Integration",
             dependencies: [
-                .target(name: "RFC 8446"),
+                .target(name: "IETF RFC 8446"),
                 .product(
                     name: "Byte",
                     package: "byte",
@@ -70,18 +70,18 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 8446 Tests",
+            name: "IETF RFC 8446 Tests",
             dependencies: [
-                .target(name: "RFC 8446"),
+                .target(name: "IETF RFC 8446"),
                 .product(name: "Crypto", package: "swift-crypto"),
                 .product(name: "Binary", package: "binary"),
             ]
         ),
         .testTarget(
-            name: "RFC 8446 Standard Library Integration Tests",
+            name: "IETF RFC 8446 Standard Library Integration Tests",
             dependencies: [
-                .target(name: "RFC 8446"),
-                .target(name: "RFC 8446 Standard Library Integration"),
+                .target(name: "IETF RFC 8446"),
+                .target(name: "IETF RFC 8446 Standard Library Integration"),
             ]
         ),
     ],

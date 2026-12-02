@@ -1,9 +1,9 @@
-import RFC_8446
-import RFC_8446_Standard_Library_Integration
+import IETF_RFC_8446
+import IETF_RFC_8446_Standard_Library_Integration
 import Testing
 
 @Suite("RFC 8446 Handshake.Message UInt8 forwarder")
-struct RFC_8446_Handshake_Message_UInt8_Tests {
+struct IETF_RFC_8446_Handshake_Message_UInt8_Tests {
     @Test
     func `forwarder agrees with primary byte-domain construction`() throws {
         let uint8Body: [UInt8] = [1, 2, 3, 4, 5]

@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 @Suite("RFC 8446 TLS 1.3 Tests")
 struct RFC8446Tests {

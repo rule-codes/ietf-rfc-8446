@@ -1,7 +1,7 @@
 import Crypto
 import Foundation
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 extension IETF.RFC.`8446`.KeySchedule.Witness {
 

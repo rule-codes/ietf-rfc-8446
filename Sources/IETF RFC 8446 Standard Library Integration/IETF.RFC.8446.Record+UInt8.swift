@@ -1,6 +1,6 @@
 #if RFC8446StandardLibraryIntegration
     internal import Byte
-    public import RFC_8446
+    public import IETF_RFC_8446
 
     extension IETF.RFC.`8446`.Record {
 

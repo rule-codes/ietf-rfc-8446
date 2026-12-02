@@ -1,10 +1,10 @@
 import Binary
 import Testing
 
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 @Suite("RFC 8446 handshake payload round-trips")
-struct RFC_8446_HandshakeRoundTrip_Tests {
+struct IETF_RFC_8446_HandshakeRoundTrip_Tests {
 
     static let sampleRandom: [Byte] = (0..<32).map { Byte(UInt8($0)) }
 

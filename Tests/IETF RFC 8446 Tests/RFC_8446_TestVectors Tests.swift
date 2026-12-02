@@ -1,4 +1,4 @@
-@testable import RFC_8446
+@testable import IETF_RFC_8446
 
 func hex(_ string: String) -> [Byte] {
     var nibbles: [UInt8] = []
