@@ -9,12 +9,12 @@ extension IETF.RFC.`8446`.KeySchedule {
     public static func binderKey(
         _ witness: Witness,
         earlySecret: [Byte],
-        isExternal: Bool
+        binder: Binder
     ) throws(HkdfLabel.Error) -> [Byte] {
         try deriveSecret(
             witness,
             secret: earlySecret,
-            label: isExternal ? Label.externalBinder : Label.resumptionBinder,
+            label: binder.label,
             transcriptHash: witness.hash([])
         )
     }
@@ -40,7 +40,7 @@ extension IETF.RFC.`8446`.KeySchedule {
         try deriveSecret(
             witness,
             secret: earlySecret,
-            label: Label.earlyExporterMaster,
+            label: Label.earlyExporterSecret,
             messages: clientHello
         )
     }
@@ -129,7 +129,7 @@ extension IETF.RFC.`8446`.KeySchedule {
         try deriveSecret(
             witness,
             secret: masterSecret,
-            label: Label.exporterMaster,
+            label: Label.exporterSecret,
             transcriptHash: transcriptHash
         )
     }
@@ -142,7 +142,7 @@ extension IETF.RFC.`8446`.KeySchedule {
         try deriveSecret(
             witness,
             secret: masterSecret,
-            label: Label.resumptionMaster,
+            label: Label.resumptionSecret,
             transcriptHash: transcriptHash
         )
     }

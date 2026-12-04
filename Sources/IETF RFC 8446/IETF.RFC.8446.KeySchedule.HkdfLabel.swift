@@ -50,7 +50,7 @@ extension IETF.RFC.`8446`.KeySchedule.HkdfLabel: Binary.Serializable {
         let length: UInt16
         let label: [Byte]
         let context: [Byte]
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             length = try reader.uint16()
             label = try reader.vector8()
             context = try reader.vector8()

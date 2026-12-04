@@ -10,19 +10,21 @@ extension IETF.RFC.`8446` {
         init(__unchecked: Void, rawValue: UInt8) {
             self.rawValue = rawValue
         }
-
-        public static let invalid = Self(__unchecked: (), rawValue: 0)
-
-        public static let changeCipherSpec = Self(__unchecked: (), rawValue: 20)
-
-        public static let alert = Self(__unchecked: (), rawValue: 21)
-
-        public static let handshake = Self(__unchecked: (), rawValue: 22)
-
-        public static let applicationData = Self(__unchecked: (), rawValue: 23)
-
-        public static let heartbeat = Self(__unchecked: (), rawValue: 24)
     }
+}
+
+extension IETF.RFC.`8446`.ContentType {
+    public static let invalid = Self(__unchecked: (), rawValue: 0)
+
+    public static let changeCipherSpec = Self(__unchecked: (), rawValue: 20)
+
+    public static let alert = Self(__unchecked: (), rawValue: 21)
+
+    public static let handshake = Self(__unchecked: (), rawValue: 22)
+
+    public static let applicationData = Self(__unchecked: (), rawValue: 23)
+
+    public static let heartbeat = Self(__unchecked: (), rawValue: 24)
 }
 
 extension IETF.RFC.`8446`.ContentType: CustomStringConvertible {
@@ -37,4 +39,8 @@ extension IETF.RFC.`8446`.ContentType: CustomStringConvertible {
         default: return "content_type(\(rawValue))"
         }
     }
+}
+
+extension IETF.RFC.`8446`.ContentType {
+    var byte: Byte { Byte(rawValue) }
 }

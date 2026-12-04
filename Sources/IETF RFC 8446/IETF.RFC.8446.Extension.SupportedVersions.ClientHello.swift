@@ -14,14 +14,6 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions {
             }
             self.versions = versions
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.SupportedVersions.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -32,7 +24,7 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
     ) where Buffer.Element == Byte {
         var block: [Byte] = []
         for version in value.versions {
-            block.append(contentsOf: version.rawValue.bytes(endianness: .big))
+            version.serialize(into: &block)
         }
         IETF.RFC.`8446`.Wire.appendVector8(block, into: &buffer)
     }
@@ -43,7 +35,7 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         var versions: [IETF.RFC.`8446`.ProtocolVersion] = []
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector8()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
             while !sub.isAtEnd {
@@ -57,5 +49,13 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
             }
         }
         try self.init(versions: versions)
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.SupportedVersions.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

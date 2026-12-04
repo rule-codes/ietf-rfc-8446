@@ -9,14 +9,6 @@ extension IETF.RFC.`8446`.Extension.KeyShare {
         public init(serverShare: Entry) {
             self.serverShare = serverShare
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.KeyShare.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -34,8 +26,8 @@ extension IETF.RFC.`8446`.Extension.KeyShare.ServerHello: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         let entry: IETF.RFC.`8446`.Extension.KeyShare.Entry
-        do {
-            entry = try reader.keyShareEntry()
+        do throws(IETF.RFC.`8446`.Wire.Error) {
+            entry = try IETF.RFC.`8446`.Extension.KeyShare.Entry(reading: &reader)
             try reader.expectEnd()
         } catch {
             switch error {
@@ -49,5 +41,13 @@ extension IETF.RFC.`8446`.Extension.KeyShare.ServerHello: Binary.Serializable {
                 keyExchange: entry.keyExchange
             )
         )
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.KeyShare.ServerHello: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.KeyShare.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

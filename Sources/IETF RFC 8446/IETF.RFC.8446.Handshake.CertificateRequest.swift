@@ -31,10 +31,6 @@ extension IETF.RFC.`8446`.Handshake {
             self.certificateRequestContext = certificateRequestContext
             self.extensions = extensions
         }
-
-        public var message: IETF.RFC.`8446`.Handshake.Message {
-            IETF.RFC.`8446`.Handshake.Message(__unchecked: (), type: Self.handshakeType, body: self.bytes)
-        }
     }
 }
 
@@ -54,7 +50,7 @@ extension IETF.RFC.`8446`.Handshake.CertificateRequest: Binary.Serializable {
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let context = try reader.vector8()
             let extensions = try reader.extensions()
             try reader.expectEnd()
@@ -65,5 +61,11 @@ extension IETF.RFC.`8446`.Handshake.CertificateRequest: Binary.Serializable {
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+    }
+}
+
+extension IETF.RFC.`8446`.Handshake.CertificateRequest: IETF.RFC.`8446`.Handshake.Payload {
+    public var message: IETF.RFC.`8446`.Handshake.Message {
+        IETF.RFC.`8446`.Handshake.Message(self)
     }
 }

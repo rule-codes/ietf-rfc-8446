@@ -12,7 +12,7 @@ extension IETF.RFC.`8446`.KeySchedule.Label {
 
     public static let clientEarlyTraffic = "c e traffic"
 
-    public static let earlyExporterMaster = "e exp master"
+    public static let earlyExporterSecret = "e exp master"
 
     public static let clientHandshakeTraffic = "c hs traffic"
 
@@ -22,9 +22,9 @@ extension IETF.RFC.`8446`.KeySchedule.Label {
 
     public static let serverApplicationTraffic = "s ap traffic"
 
-    public static let exporterMaster = "exp master"
+    public static let exporterSecret = "exp master"
 
-    public static let resumptionMaster = "res master"
+    public static let resumptionSecret = "res master"
 
     public static let finished = "finished"
 

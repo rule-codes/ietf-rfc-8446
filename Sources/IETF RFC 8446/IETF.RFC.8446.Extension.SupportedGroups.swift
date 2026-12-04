@@ -16,15 +16,11 @@ extension IETF.RFC.`8446`.Extension {
         init(__unchecked: Void, namedGroupList: [NamedGroup]) {
             self.namedGroupList = namedGroupList
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.SupportedGroups {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .supportedGroups
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .supportedGroups
 }
 
 extension IETF.RFC.`8446`.Extension.SupportedGroups: Binary.Serializable {
@@ -38,7 +34,7 @@ extension IETF.RFC.`8446`.Extension.SupportedGroups: Binary.Serializable {
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let values = try reader.uint16List()
             try reader.expectEnd()
             self.init(
@@ -52,5 +48,11 @@ extension IETF.RFC.`8446`.Extension.SupportedGroups: Binary.Serializable {
             }
         }
         self = try Self(namedGroupList: namedGroupList)
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.SupportedGroups: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

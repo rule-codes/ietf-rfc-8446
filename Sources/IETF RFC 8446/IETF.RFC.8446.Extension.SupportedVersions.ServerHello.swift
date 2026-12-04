@@ -9,14 +9,6 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions {
         public init(selectedVersion: IETF.RFC.`8446`.ProtocolVersion) {
             self.selectedVersion = selectedVersion
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.SupportedVersions.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -25,7 +17,7 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello: Binary.Serial
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: value.selectedVersion.rawValue.bytes(endianness: .big))
+        value.selectedVersion.serialize(into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(
@@ -33,7 +25,7 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello: Binary.Serial
     ) throws(IETF.RFC.`8446`.Extension.SupportedVersions.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let version = try reader.uint16()
             try reader.expectEnd()
             self.init(selectedVersion: IETF.RFC.`8446`.ProtocolVersion(rawValue: version))
@@ -43,5 +35,13 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello: Binary.Serial
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.SupportedVersions.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

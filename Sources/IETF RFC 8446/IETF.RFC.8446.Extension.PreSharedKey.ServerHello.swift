@@ -9,14 +9,6 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey {
         public init(selectedIdentity: UInt16) {
             self.selectedIdentity = selectedIdentity
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.PreSharedKey.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -33,7 +25,7 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello: Binary.Serializabl
     ) throws(IETF.RFC.`8446`.Extension.PreSharedKey.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let index = try reader.uint16()
             try reader.expectEnd()
             self.init(selectedIdentity: index)
@@ -43,5 +35,13 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello: Binary.Serializabl
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.PreSharedKey.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

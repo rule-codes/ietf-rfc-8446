@@ -22,15 +22,11 @@ extension IETF.RFC.`8446`.Extension {
         init(__unchecked: Void, authorities: [[Byte]]) {
             self.authorities = authorities
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.CertificateAuthorities {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .certificateAuthorities
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .certificateAuthorities
 }
 
 extension IETF.RFC.`8446`.Extension.CertificateAuthorities: Binary.Serializable {
@@ -48,7 +44,7 @@ extension IETF.RFC.`8446`.Extension.CertificateAuthorities: Binary.Serializable 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector16()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
             var authorities: [[Byte]] = []
@@ -64,5 +60,11 @@ extension IETF.RFC.`8446`.Extension.CertificateAuthorities: Binary.Serializable 
             }
         }
         self = try Self(authorities: authorities)
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.CertificateAuthorities: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

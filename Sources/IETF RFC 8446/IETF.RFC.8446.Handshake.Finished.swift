@@ -16,10 +16,6 @@ extension IETF.RFC.`8446`.Handshake {
         init(__unchecked: Void, verifyData: [Byte]) {
             self.verifyData = verifyData
         }
-
-        public var message: IETF.RFC.`8446`.Handshake.Message {
-            IETF.RFC.`8446`.Handshake.Message(__unchecked: (), type: Self.handshakeType, body: self.bytes)
-        }
     }
 }
 
@@ -42,5 +38,11 @@ extension IETF.RFC.`8446`.Handshake.Finished: Binary.Serializable {
             throw Error.verifyDataTooLong(verifyData.count)
         }
         self.init(__unchecked: (), verifyData: verifyData)
+    }
+}
+
+extension IETF.RFC.`8446`.Handshake.Finished: IETF.RFC.`8446`.Handshake.Payload {
+    public var message: IETF.RFC.`8446`.Handshake.Message {
+        IETF.RFC.`8446`.Handshake.Message(self)
     }
 }

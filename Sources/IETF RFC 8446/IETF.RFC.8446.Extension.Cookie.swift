@@ -16,15 +16,11 @@ extension IETF.RFC.`8446`.Extension {
         init(__unchecked: Void, cookie: [Byte]) {
             self.cookie = cookie
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.Cookie {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .cookie
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .cookie
 }
 
 extension IETF.RFC.`8446`.Extension.Cookie: Binary.Serializable {
@@ -38,7 +34,7 @@ extension IETF.RFC.`8446`.Extension.Cookie: Binary.Serializable {
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let cookie = try reader.vector16()
             try reader.expectEnd()
             self.init(__unchecked: (), cookie: cookie)
@@ -49,5 +45,11 @@ extension IETF.RFC.`8446`.Extension.Cookie: Binary.Serializable {
             }
         }
         self = try Self(cookie: cookie)
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.Cookie: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

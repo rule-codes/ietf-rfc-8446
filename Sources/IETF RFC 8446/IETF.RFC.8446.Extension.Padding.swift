@@ -11,15 +11,12 @@ extension IETF.RFC.`8446`.Extension {
             self.padding = padding
         }
 
-        public init(length: Int) throws(Error) {
-            guard (0...0xFFFF).contains(length) else {
-                throw Error.invalidPaddingLength(length)
+        public init(length: Cardinal) throws(Error) {
+            let count = Int(clamping: length)
+            guard count <= 0xFFFF else {
+                throw Error.invalidPaddingLength(count)
             }
-            self.padding = Array(repeating: Byte(0), count: length)
-        }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
+            self.padding = Array(repeating: Byte(0), count: count)
         }
     }
 }
@@ -36,7 +33,7 @@ extension IETF.RFC.`8446`.Extension.Padding {
 }
 
 extension IETF.RFC.`8446`.Extension.Padding {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .padding
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .padding
 }
 
 extension IETF.RFC.`8446`.Extension.Padding: Binary.Serializable {
@@ -52,5 +49,11 @@ extension IETF.RFC.`8446`.Extension.Padding: Binary.Serializable {
         let padding = Array(bytes)
         try Self.validate(padding)
         self.padding = padding
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.Padding: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

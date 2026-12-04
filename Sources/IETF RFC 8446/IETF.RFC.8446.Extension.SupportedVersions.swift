@@ -4,5 +4,5 @@ extension IETF.RFC.`8446`.Extension {
 }
 
 extension IETF.RFC.`8446`.Extension.SupportedVersions {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .supportedVersions
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .supportedVersions
 }

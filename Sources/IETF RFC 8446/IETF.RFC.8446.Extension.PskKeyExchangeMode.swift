@@ -10,11 +10,13 @@ extension IETF.RFC.`8446`.Extension {
         init(__unchecked: Void, rawValue: UInt8) {
             self.rawValue = rawValue
         }
-
-        public static let pskKe = Self(__unchecked: (), rawValue: 0)
-
-        public static let pskDheKe = Self(__unchecked: (), rawValue: 1)
     }
+}
+
+extension IETF.RFC.`8446`.Extension.PskKeyExchangeMode {
+    public static let pskKe = Self(__unchecked: (), rawValue: 0)
+
+    public static let pskDheKe = Self(__unchecked: (), rawValue: 1)
 }
 
 extension IETF.RFC.`8446`.Extension.PskKeyExchangeMode: CustomStringConvertible {
@@ -25,4 +27,8 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeMode: CustomStringConvertible 
         default: return "psk_key_exchange_mode(\(rawValue))"
         }
     }
+}
+
+extension IETF.RFC.`8446`.Extension.PskKeyExchangeMode {
+    var byte: Byte { Byte(rawValue) }
 }

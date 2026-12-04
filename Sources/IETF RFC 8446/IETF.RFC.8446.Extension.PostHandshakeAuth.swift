@@ -5,15 +5,11 @@ extension IETF.RFC.`8446`.Extension {
     public struct PostHandshakeAuth: Sendable, Hashable {
 
         public init() {}
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: [])
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.PostHandshakeAuth {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .postHandshakeAuth
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .postHandshakeAuth
 }
 
 extension IETF.RFC.`8446`.Extension.PostHandshakeAuth: Binary.Serializable {
@@ -26,5 +22,11 @@ extension IETF.RFC.`8446`.Extension.PostHandshakeAuth: Binary.Serializable {
     where Bytes.Element == Byte {
         guard bytes.isEmpty else { throw .trailingData(bytes.count) }
         self.init()
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.PostHandshakeAuth: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

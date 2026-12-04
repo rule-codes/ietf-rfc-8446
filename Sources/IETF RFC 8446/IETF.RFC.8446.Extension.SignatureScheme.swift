@@ -1,3 +1,5 @@
+public import Binary
+
 extension IETF.RFC.`8446`.Extension {
 
     public struct SignatureScheme: RawRepresentable, Sendable, Hashable, Codable {
@@ -54,4 +56,13 @@ extension IETF.RFC.`8446`.Extension.SignatureScheme {
     public static let rsaPssPssSha384 = Self(__unchecked: (), rawValue: 0x080A)
 
     public static let rsaPssPssSha512 = Self(__unchecked: (), rawValue: 0x080B)
+}
+
+extension IETF.RFC.`8446`.Extension.SignatureScheme: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ value: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(contentsOf: [Byte](value.rawValue, endianness: .big))
+    }
 }

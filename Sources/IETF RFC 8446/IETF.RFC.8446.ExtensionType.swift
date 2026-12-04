@@ -1,4 +1,6 @@
-extension IETF.RFC.`8446`.Extension {
+public import Binary
+
+extension IETF.RFC.`8446` {
 
     public struct ExtensionType: RawRepresentable, Sendable, Hashable, Codable {
         public let rawValue: UInt16
@@ -13,7 +15,7 @@ extension IETF.RFC.`8446`.Extension {
     }
 }
 
-extension IETF.RFC.`8446`.Extension.ExtensionType {
+extension IETF.RFC.`8446`.ExtensionType {
 
     public static let serverName = Self(__unchecked: (), rawValue: 0)
 
@@ -60,7 +62,7 @@ extension IETF.RFC.`8446`.Extension.ExtensionType {
     public static let keyShare = Self(__unchecked: (), rawValue: 51)
 }
 
-extension IETF.RFC.`8446`.Extension.ExtensionType: CustomStringConvertible {
+extension IETF.RFC.`8446`.ExtensionType: CustomStringConvertible {
     public var description: String {
         switch rawValue {
         case 0: return "server_name"
@@ -87,5 +89,14 @@ extension IETF.RFC.`8446`.Extension.ExtensionType: CustomStringConvertible {
         case 51: return "key_share"
         default: return "extension(\(rawValue))"
         }
+    }
+}
+
+extension IETF.RFC.`8446`.ExtensionType: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ value: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(contentsOf: [Byte](value.rawValue, endianness: .big))
     }
 }

@@ -16,15 +16,11 @@ extension IETF.RFC.`8446`.Extension {
         init(__unchecked: Void, supportedSignatureAlgorithms: [SignatureScheme]) {
             self.supportedSignatureAlgorithms = supportedSignatureAlgorithms
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.SignatureAlgorithms {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .signatureAlgorithms
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .signatureAlgorithms
 }
 
 extension IETF.RFC.`8446`.Extension.SignatureAlgorithms: Binary.Serializable {
@@ -41,7 +37,7 @@ extension IETF.RFC.`8446`.Extension.SignatureAlgorithms: Binary.Serializable {
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let values = try reader.uint16List()
             try reader.expectEnd()
             self.init(
@@ -57,5 +53,11 @@ extension IETF.RFC.`8446`.Extension.SignatureAlgorithms: Binary.Serializable {
             }
         }
         self = try Self(supportedSignatureAlgorithms: supportedSignatureAlgorithms)
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.SignatureAlgorithms: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

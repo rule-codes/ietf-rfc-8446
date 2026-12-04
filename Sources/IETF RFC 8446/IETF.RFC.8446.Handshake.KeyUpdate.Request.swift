@@ -10,11 +10,13 @@ extension IETF.RFC.`8446`.Handshake.KeyUpdate {
         init(__unchecked: Void, rawValue: UInt8) {
             self.rawValue = rawValue
         }
-
-        public static let updateNotRequested = Self(__unchecked: (), rawValue: 0)
-
-        public static let updateRequested = Self(__unchecked: (), rawValue: 1)
     }
+}
+
+extension IETF.RFC.`8446`.Handshake.KeyUpdate.Request {
+    public static let updateNotRequested = Self(__unchecked: (), rawValue: 0)
+
+    public static let updateRequested = Self(__unchecked: (), rawValue: 1)
 }
 
 extension IETF.RFC.`8446`.Handshake.KeyUpdate.Request: CustomStringConvertible {
@@ -25,4 +27,8 @@ extension IETF.RFC.`8446`.Handshake.KeyUpdate.Request: CustomStringConvertible {
         default: return "key_update_request(\(rawValue))"
         }
     }
+}
+
+extension IETF.RFC.`8446`.Handshake.KeyUpdate.Request {
+    var byte: Byte { Byte(rawValue) }
 }

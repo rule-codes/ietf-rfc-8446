@@ -32,14 +32,6 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey {
             self.identities = identities
             self.binders = binders
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.PreSharedKey.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -68,11 +60,11 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializabl
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         var identities: [IETF.RFC.`8446`.Extension.PreSharedKey.Identity] = []
         var binders: [[Byte]] = []
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let identitiesBlock = try reader.vector16()
             var identitiesReader = IETF.RFC.`8446`.Wire.Reader(identitiesBlock)
             while !identitiesReader.isAtEnd {
-                identities.append(try identitiesReader.pskIdentity())
+                identities.append(try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(reading: &identitiesReader))
             }
 
             let bindersBlock = try reader.vector16()
@@ -89,7 +81,7 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializabl
             }
         }
         try self.init(
-            identities: identities.map { (identity) throws(IETF.RFC.`8446`.Extension.PreSharedKey.Error) in
+            identities: identities.map { identity throws(IETF.RFC.`8446`.Extension.PreSharedKey.Error) in
                 try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(
                     identity: identity.identity,
                     obfuscatedTicketAge: identity.obfuscatedTicketAge
@@ -97,5 +89,13 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializabl
             },
             binders: binders
         )
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.PreSharedKey.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

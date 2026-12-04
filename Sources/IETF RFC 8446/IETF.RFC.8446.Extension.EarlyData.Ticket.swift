@@ -9,14 +9,6 @@ extension IETF.RFC.`8446`.Extension.EarlyData {
         public init(maxEarlyDataSize: UInt32) {
             self.maxEarlyDataSize = maxEarlyDataSize
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.EarlyData.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -33,7 +25,7 @@ extension IETF.RFC.`8446`.Extension.EarlyData.Ticket: Binary.Serializable {
     ) throws(IETF.RFC.`8446`.Extension.EarlyData.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let size = try reader.uint32()
             try reader.expectEnd()
             self.init(maxEarlyDataSize: size)
@@ -43,5 +35,13 @@ extension IETF.RFC.`8446`.Extension.EarlyData.Ticket: Binary.Serializable {
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.EarlyData.Ticket: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.EarlyData.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

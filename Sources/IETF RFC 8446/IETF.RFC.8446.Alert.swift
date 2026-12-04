@@ -21,8 +21,8 @@ extension IETF.RFC.`8446`.Alert: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
 
-        buffer.append(Byte(alert.level.rawValue))
-        buffer.append(Byte(alert.alertDescription.rawValue))
+        buffer.append(alert.level.byte)
+        buffer.append(alert.alertDescription.byte)
     }
 }
 

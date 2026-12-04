@@ -31,17 +31,16 @@ extension IETF.RFC.`8446`.Extension.KeyShare.Entry: Binary.Serializable {
         _ entry: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: entry.group.rawValue.bytes(endianness: .big))
+        entry.group.serialize(into: &buffer)
         IETF.RFC.`8446`.Wire.appendVector16(entry.keyExchange, into: &buffer)
     }
 }
 
-extension IETF.RFC.`8446`.Wire.Reader {
-
-    mutating func keyShareEntry() throws(IETF.RFC.`8446`.Wire.Error) -> IETF.RFC.`8446`.Extension.KeyShare.Entry {
-        let group = try uint16()
-        let keyExchange = try vector16()
-        return IETF.RFC.`8446`.Extension.KeyShare.Entry(
+extension IETF.RFC.`8446`.Extension.KeyShare.Entry {
+    init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
+        let group = try reader.uint16()
+        let keyExchange = try reader.vector16()
+        self.init(
             __unchecked: (),
             group: IETF.RFC.`8446`.Extension.NamedGroup(rawValue: group),
             keyExchange: keyExchange

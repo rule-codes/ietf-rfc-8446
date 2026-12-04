@@ -12,24 +12,6 @@ extension IETF.RFC.`8446`.Wire {
             self.bytes = bytes
             self.index = 0
         }
-
-        mutating func extensions() throws(IETF.RFC.`8446`.Wire.Error) -> [IETF.RFC.`8446`.Extension.Data] {
-            let block = try vector16()
-            var sub = IETF.RFC.`8446`.Wire.Reader(block)
-            var result: [IETF.RFC.`8446`.Extension.Data] = []
-            while !sub.isAtEnd {
-                let type = try sub.uint16()
-                let data = try sub.vector16()
-                result.append(
-                    IETF.RFC.`8446`.Extension.Data(
-                        __unchecked: (),
-                        type: IETF.RFC.`8446`.Extension.ExtensionType(rawValue: type),
-                        data: data
-                    )
-                )
-            }
-            return result
-        }
     }
 }
 
@@ -102,6 +84,16 @@ extension IETF.RFC.`8446`.Wire.Reader {
             values.append(try sub.uint16())
         }
         return values
+    }
+
+    mutating func extensions() throws(IETF.RFC.`8446`.Wire.Error) -> [IETF.RFC.`8446`.Extension.Data] {
+        let block = try vector16()
+        var sub = IETF.RFC.`8446`.Wire.Reader(block)
+        var result: [IETF.RFC.`8446`.Extension.Data] = []
+        while !sub.isAtEnd {
+            result.append(try IETF.RFC.`8446`.Extension.Data(reading: &sub))
+        }
+        return result
     }
 
     func expectEnd() throws(IETF.RFC.`8446`.Wire.Error) {

@@ -107,3 +107,7 @@ extension IETF.RFC.`8446`.Alert.Description: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Alert.Description {
+    var byte: Byte { Byte(rawValue) }
+}

@@ -64,10 +64,6 @@ extension IETF.RFC.`8446`.Handshake {
             self.legacyCompressionMethods = legacyCompressionMethods
             self.extensions = extensions
         }
-
-        public var message: IETF.RFC.`8446`.Handshake.Message {
-            IETF.RFC.`8446`.Handshake.Message(__unchecked: (), type: Self.handshakeType, body: self.bytes)
-        }
     }
 }
 
@@ -80,7 +76,7 @@ extension IETF.RFC.`8446`.Handshake.ClientHello: Binary.Serializable {
         _ hello: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: hello.legacyVersion.rawValue.bytes(endianness: .big))
+        hello.legacyVersion.serialize(into: &buffer)
         buffer.append(contentsOf: hello.random)
         IETF.RFC.`8446`.Wire.appendVector8(hello.legacySessionID, into: &buffer)
         IETF.RFC.`8446`.Wire.appendUInt16List(hello.cipherSuites.map(\.rawValue), into: &buffer)
@@ -97,7 +93,7 @@ extension IETF.RFC.`8446`.Handshake.ClientHello: Binary.Serializable {
         let suites: [UInt16]
         let compression: [Byte]
         let extensions: [IETF.RFC.`8446`.Extension.Data]
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             version = try reader.uint16()
             random = try reader.take(32)
             sessionID = try reader.vector8()
@@ -119,5 +115,11 @@ extension IETF.RFC.`8446`.Handshake.ClientHello: Binary.Serializable {
             legacyCompressionMethods: compression,
             extensions: extensions
         )
+    }
+}
+
+extension IETF.RFC.`8446`.Handshake.ClientHello: IETF.RFC.`8446`.Handshake.Payload {
+    public var message: IETF.RFC.`8446`.Handshake.Message {
+        IETF.RFC.`8446`.Handshake.Message(self)
     }
 }

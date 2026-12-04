@@ -1,3 +1,4 @@
+public import Binary
 import Formatter
 
 extension IETF.RFC.`8446` {
@@ -12,17 +13,19 @@ extension IETF.RFC.`8446` {
         init(__unchecked: Void, rawValue: UInt16) {
             self.rawValue = rawValue
         }
-
-        public static let aes128GcmSha256 = Self(__unchecked: (), rawValue: 0x1301)
-
-        public static let aes256GcmSha384 = Self(__unchecked: (), rawValue: 0x1302)
-
-        public static let chacha20Poly1305Sha256 = Self(__unchecked: (), rawValue: 0x1303)
-
-        public static let aes128CcmSha256 = Self(__unchecked: (), rawValue: 0x1304)
-
-        public static let aes128Ccm8Sha256 = Self(__unchecked: (), rawValue: 0x1305)
     }
+}
+
+extension IETF.RFC.`8446`.CipherSuite {
+    public static let aes128GcmSha256 = Self(__unchecked: (), rawValue: 0x1301)
+
+    public static let aes256GcmSha384 = Self(__unchecked: (), rawValue: 0x1302)
+
+    public static let chacha20Poly1305Sha256 = Self(__unchecked: (), rawValue: 0x1303)
+
+    public static let aes128CcmSha256 = Self(__unchecked: (), rawValue: 0x1304)
+
+    public static let aes128Ccm8Sha256 = Self(__unchecked: (), rawValue: 0x1305)
 }
 
 extension IETF.RFC.`8446`.CipherSuite {
@@ -76,5 +79,14 @@ extension IETF.RFC.`8446`.CipherSuite: CustomStringConvertible {
             return
                 "CipherSuite(\(rawValue.formatted(Radix.Formatter.hex.zeroPadded(width: 4).prefix)))"
         }
+    }
+}
+
+extension IETF.RFC.`8446`.CipherSuite: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ value: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(contentsOf: [Byte](value.rawValue, endianness: .big))
     }
 }

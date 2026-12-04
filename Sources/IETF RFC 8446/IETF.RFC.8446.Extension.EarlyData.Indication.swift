@@ -5,14 +5,6 @@ extension IETF.RFC.`8446`.Extension.EarlyData {
     public struct Indication: Sendable, Hashable {
 
         public init() {}
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.EarlyData.extensionType,
-                data: []
-            )
-        }
     }
 }
 
@@ -30,5 +22,13 @@ extension IETF.RFC.`8446`.Extension.EarlyData.Indication: Binary.Serializable {
     where Bytes.Element == Byte {
         guard bytes.isEmpty else { throw .trailingData(bytes.count) }
         self.init()
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.EarlyData.Indication: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.EarlyData.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

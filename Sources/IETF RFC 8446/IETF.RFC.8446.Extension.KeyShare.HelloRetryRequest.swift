@@ -9,14 +9,6 @@ extension IETF.RFC.`8446`.Extension.KeyShare {
         public init(selectedGroup: IETF.RFC.`8446`.Extension.NamedGroup) {
             self.selectedGroup = selectedGroup
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(
-                __unchecked: (),
-                type: IETF.RFC.`8446`.Extension.KeyShare.extensionType,
-                data: self.bytes
-            )
-        }
     }
 }
 
@@ -25,7 +17,7 @@ extension IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest: Binary.Serializa
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: value.selectedGroup.rawValue.bytes(endianness: .big))
+        value.selectedGroup.serialize(into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(
@@ -33,7 +25,7 @@ extension IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest: Binary.Serializa
     ) throws(IETF.RFC.`8446`.Extension.KeyShare.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let group = try reader.uint16()
             try reader.expectEnd()
             self.init(selectedGroup: IETF.RFC.`8446`.Extension.NamedGroup(rawValue: group))
@@ -43,5 +35,13 @@ extension IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest: Binary.Serializa
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest: IETF.RFC.`8446`.Extension.Payload {
+    static var extensionType: IETF.RFC.`8446`.ExtensionType { IETF.RFC.`8446`.Extension.KeyShare.extensionType }
+
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

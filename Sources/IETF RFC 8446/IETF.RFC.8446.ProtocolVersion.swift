@@ -1,3 +1,5 @@
+public import Binary
+
 extension IETF.RFC.`8446` {
 
     public struct ProtocolVersion: RawRepresentable, Sendable, Hashable, Codable, Comparable {
@@ -14,15 +16,17 @@ extension IETF.RFC.`8446` {
         init(__unchecked: Void, rawValue: UInt16) {
             self.rawValue = rawValue
         }
-
-        public static let tls1_0 = Self(__unchecked: (), rawValue: 0x0301)
-
-        public static let tls1_1 = Self(__unchecked: (), rawValue: 0x0302)
-
-        public static let tls1_2 = Self(__unchecked: (), rawValue: 0x0303)
-
-        public static let tls1_3 = Self(__unchecked: (), rawValue: 0x0304)
     }
+}
+
+extension IETF.RFC.`8446`.ProtocolVersion {
+    public static let tls1_0 = Self(__unchecked: (), rawValue: 0x0301)
+
+    public static let tls1_1 = Self(__unchecked: (), rawValue: 0x0302)
+
+    public static let tls1_2 = Self(__unchecked: (), rawValue: 0x0303)
+
+    public static let tls1_3 = Self(__unchecked: (), rawValue: 0x0304)
 }
 
 extension IETF.RFC.`8446`.ProtocolVersion {
@@ -51,5 +55,14 @@ extension IETF.RFC.`8446`.ProtocolVersion: CustomStringConvertible {
         case 0x0304: return "TLS 1.3"
         default: return "TLS \(major).\(minor)"
         }
+    }
+}
+
+extension IETF.RFC.`8446`.ProtocolVersion: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ value: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(contentsOf: [Byte](value.rawValue, endianness: .big))
     }
 }

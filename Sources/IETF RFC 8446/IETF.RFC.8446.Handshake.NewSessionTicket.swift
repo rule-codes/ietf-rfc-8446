@@ -52,10 +52,6 @@ extension IETF.RFC.`8446`.Handshake {
             self.ticket = ticket
             self.extensions = extensions
         }
-
-        public var message: IETF.RFC.`8446`.Handshake.Message {
-            IETF.RFC.`8446`.Handshake.Message(__unchecked: (), type: Self.handshakeType, body: self.bytes)
-        }
     }
 }
 
@@ -78,7 +74,7 @@ extension IETF.RFC.`8446`.Handshake.NewSessionTicket: Binary.Serializable {
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let lifetime = try reader.uint32()
             let ageAdd = try reader.uint32()
             let nonce = try reader.vector8()
@@ -100,5 +96,11 @@ extension IETF.RFC.`8446`.Handshake.NewSessionTicket: Binary.Serializable {
             }
         }
         self = try Self(ticketLifetime: ticketLifetime, ticketAgeAdd: ticketAgeAdd, ticketNonce: ticketNonce, ticket: ticket, extensions: extensions)
+    }
+}
+
+extension IETF.RFC.`8446`.Handshake.NewSessionTicket: IETF.RFC.`8446`.Handshake.Payload {
+    public var message: IETF.RFC.`8446`.Handshake.Message {
+        IETF.RFC.`8446`.Handshake.Message(self)
     }
 }

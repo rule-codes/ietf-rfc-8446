@@ -36,14 +36,11 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.Identity: Binary.Serializable {
     }
 }
 
-extension IETF.RFC.`8446`.Wire.Reader {
-
-    mutating func pskIdentity() throws(IETF.RFC.`8446`.Wire.Error)
-        -> IETF.RFC.`8446`.Extension.PreSharedKey.Identity
-    {
-        let identity = try vector16()
-        let age = try uint32()
-        return IETF.RFC.`8446`.Extension.PreSharedKey.Identity(
+extension IETF.RFC.`8446`.Extension.PreSharedKey.Identity {
+    init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
+        let identity = try reader.vector16()
+        let age = try reader.uint32()
+        self.init(
             __unchecked: (),
             identity: identity,
             obfuscatedTicketAge: age

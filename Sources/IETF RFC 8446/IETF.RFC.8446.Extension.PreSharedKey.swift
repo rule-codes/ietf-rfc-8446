@@ -4,5 +4,5 @@ extension IETF.RFC.`8446`.Extension {
 }
 
 extension IETF.RFC.`8446`.Extension.PreSharedKey {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .preSharedKey
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .preSharedKey
 }

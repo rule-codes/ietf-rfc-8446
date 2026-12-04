@@ -19,3 +19,7 @@ extension IETF.RFC.`8446`.Alert.Level {
 
     public static let fatal = Self(__unchecked: (), rawValue: 2)
 }
+
+extension IETF.RFC.`8446`.Alert.Level {
+    var byte: Byte { Byte(rawValue) }
+}

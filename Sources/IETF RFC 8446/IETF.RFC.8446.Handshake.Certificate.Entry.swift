@@ -40,14 +40,11 @@ extension IETF.RFC.`8446`.Handshake.Certificate.Entry: Binary.Serializable {
     }
 }
 
-extension IETF.RFC.`8446`.Wire.Reader {
-
-    mutating func certificateEntry() throws(IETF.RFC.`8446`.Wire.Error)
-        -> IETF.RFC.`8446`.Handshake.Certificate.Entry
-    {
-        let data = try vector24()
-        let entryExtensions = try extensions()
-        return IETF.RFC.`8446`.Handshake.Certificate.Entry(
+extension IETF.RFC.`8446`.Handshake.Certificate.Entry {
+    init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
+        let data = try reader.vector24()
+        let entryExtensions = try reader.extensions()
+        self.init(
             __unchecked: (),
             certificateData: data,
             extensions: entryExtensions

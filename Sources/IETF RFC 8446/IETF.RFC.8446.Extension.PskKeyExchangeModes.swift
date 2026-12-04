@@ -16,15 +16,11 @@ extension IETF.RFC.`8446`.Extension {
         init(__unchecked: Void, keModes: [PskKeyExchangeMode]) {
             self.keModes = keModes
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .pskKeyExchangeModes
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .pskKeyExchangeModes
 }
 
 extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
@@ -33,14 +29,14 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
 
-        let modeBytes = value.keModes.map { Byte($0.rawValue) }
+        let modeBytes = value.keModes.map(\.byte)
         IETF.RFC.`8446`.Wire.appendVector8(modeBytes, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let modeBytes = try reader.vector8()
             try reader.expectEnd()
             self.init(
@@ -56,5 +52,11 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
             }
         }
         self = try Self(keModes: keModes)
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

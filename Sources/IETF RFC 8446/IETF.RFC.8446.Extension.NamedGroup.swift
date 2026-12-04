@@ -1,3 +1,5 @@
+public import Binary
+
 extension IETF.RFC.`8446`.Extension {
 
     public struct NamedGroup: RawRepresentable, Sendable, Hashable, Codable {
@@ -37,4 +39,13 @@ extension IETF.RFC.`8446`.Extension.NamedGroup {
     public static let ffdhe6144 = Self(__unchecked: (), rawValue: 0x0103)
 
     public static let ffdhe8192 = Self(__unchecked: (), rawValue: 0x0104)
+}
+
+extension IETF.RFC.`8446`.Extension.NamedGroup: Binary.Serializable {
+    public static func serialize<Buffer: RangeReplaceableCollection>(
+        _ value: Self,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(contentsOf: [Byte](value.rawValue, endianness: .big))
+    }
 }

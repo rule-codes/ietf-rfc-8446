@@ -4,11 +4,11 @@ extension IETF.RFC.`8446`.Extension {
 
     public struct Data: Sendable, Hashable {
 
-        public let type: ExtensionType
+        public let type: IETF.RFC.`8446`.ExtensionType
 
         public let data: [Byte]
 
-        public init(type: ExtensionType, data: [Byte]) throws(Error) {
+        public init(type: IETF.RFC.`8446`.ExtensionType, data: [Byte]) throws(Error) {
             guard data.count <= 0xFFFF else {
                 throw Error.dataTooLong(data.count)
             }
@@ -16,11 +16,22 @@ extension IETF.RFC.`8446`.Extension {
             self.data = data
         }
 
-        init(__unchecked: Void, type: ExtensionType, data: [Byte]) {
+        init(__unchecked: Void, type: IETF.RFC.`8446`.ExtensionType, data: [Byte]) {
             self.type = type
             self.data = data
         }
+    }
+}
 
+extension IETF.RFC.`8446`.Extension.Data {
+    init<Payload: IETF.RFC.`8446`.Extension.Payload>(_ payload: Payload) {
+        self.init(__unchecked: (), type: Payload.extensionType, data: payload.bytes)
+    }
+
+    init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
+        let type = try reader.uint16()
+        let data = try reader.vector16()
+        self.init(__unchecked: (), type: IETF.RFC.`8446`.ExtensionType(rawValue: type), data: data)
     }
 }
 
@@ -30,7 +41,7 @@ extension IETF.RFC.`8446`.Extension.Data: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
 
-        buffer.append(contentsOf: ext.type.rawValue.bytes(endianness: .big))
+        ext.type.serialize(into: &buffer)
 
         let length = UInt16(ext.data.count)
         buffer.append(contentsOf: length.bytes(endianness: .big))
@@ -43,7 +54,7 @@ extension IETF.RFC.`8446`.Extension.Data: Binary.Serializable {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         let type: UInt16
         let data: [Byte]
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             type = try reader.uint16()
             data = try reader.vector16()
         } catch {
@@ -53,7 +64,7 @@ extension IETF.RFC.`8446`.Extension.Data: Binary.Serializable {
 
         self.init(
             __unchecked: (),
-            type: IETF.RFC.`8446`.Extension.ExtensionType(rawValue: type),
+            type: IETF.RFC.`8446`.ExtensionType(rawValue: type),
             data: data
         )
     }

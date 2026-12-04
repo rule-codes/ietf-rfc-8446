@@ -15,15 +15,11 @@ extension IETF.RFC.`8446`.Extension {
             }
             self.filters = filters
         }
-
-        public var extensionData: IETF.RFC.`8446`.Extension.Data {
-            IETF.RFC.`8446`.Extension.Data(__unchecked: (), type: Self.extensionType, data: self.bytes)
-        }
     }
 }
 
 extension IETF.RFC.`8446`.Extension.OidFilters {
-    public static let extensionType: IETF.RFC.`8446`.Extension.ExtensionType = .oidFilters
+    public static let extensionType: IETF.RFC.`8446`.ExtensionType = .oidFilters
 }
 
 extension IETF.RFC.`8446`.Extension.OidFilters: Binary.Serializable {
@@ -42,11 +38,11 @@ extension IETF.RFC.`8446`.Extension.OidFilters: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         var filters: [Filter] = []
-        do {
+        do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector16()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
             while !sub.isAtEnd {
-                filters.append(try sub.oidFilter())
+                filters.append(try IETF.RFC.`8446`.Extension.OidFilters.Filter(reading: &sub))
             }
             try reader.expectEnd()
         } catch {
@@ -56,12 +52,18 @@ extension IETF.RFC.`8446`.Extension.OidFilters: Binary.Serializable {
             }
         }
         try self.init(
-            filters: filters.map { (filter) throws(Error) in
+            filters: filters.map { filter throws(Error) in
                 try Filter(
                     certificateExtensionOID: filter.certificateExtensionOID,
                     certificateExtensionValues: filter.certificateExtensionValues
                 )
             }
         )
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.OidFilters: IETF.RFC.`8446`.Extension.Payload {
+    public var extensionData: IETF.RFC.`8446`.Extension.Data {
+        IETF.RFC.`8446`.Extension.Data(self)
     }
 }

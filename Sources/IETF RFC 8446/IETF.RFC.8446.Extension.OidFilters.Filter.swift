@@ -39,12 +39,11 @@ extension IETF.RFC.`8446`.Extension.OidFilters.Filter: Binary.Serializable {
     }
 }
 
-extension IETF.RFC.`8446`.Wire.Reader {
-
-    mutating func oidFilter() throws(IETF.RFC.`8446`.Wire.Error) -> IETF.RFC.`8446`.Extension.OidFilters.Filter {
-        let oid = try vector8()
-        let values = try vector16()
-        return IETF.RFC.`8446`.Extension.OidFilters.Filter(
+extension IETF.RFC.`8446`.Extension.OidFilters.Filter {
+    init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
+        let oid = try reader.vector8()
+        let values = try reader.vector16()
+        self.init(
             __unchecked: (),
             certificateExtensionOID: oid,
             certificateExtensionValues: values

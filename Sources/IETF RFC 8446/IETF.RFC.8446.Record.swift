@@ -42,9 +42,9 @@ extension IETF.RFC.`8446`.Record: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
 
-        buffer.append(Byte(record.contentType.rawValue))
+        buffer.append(record.contentType.byte)
 
-        buffer.append(contentsOf: record.legacyVersion.rawValue.bytes(endianness: .big))
+        record.legacyVersion.serialize(into: &buffer)
 
         let length = UInt16(record.fragment.count)
         buffer.append(contentsOf: length.bytes(endianness: .big))
