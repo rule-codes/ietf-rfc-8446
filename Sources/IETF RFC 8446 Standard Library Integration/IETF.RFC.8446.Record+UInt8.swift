@@ -1,4 +1,4 @@
-#if RFC8446StandardLibraryIntegration
+#if Byte
     internal import Byte
     public import IETF_RFC_8446
 

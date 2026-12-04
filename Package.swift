@@ -20,8 +20,8 @@ let package = Package(
     ],
     traits: [
         .trait(
-            name: "RFC8446StandardLibraryIntegration",
-            description: "IETF RFC 8446 Standard Library Integration and the dependencies only it needs"
+            name: "Byte",
+            description: "IETF RFC 8446 Standard Library Integration, glue to byte"
         )
     ],
     dependencies: [
@@ -62,11 +62,7 @@ let package = Package(
             name: "IETF RFC 8446 Standard Library Integration",
             dependencies: [
                 .target(name: "IETF RFC 8446"),
-                .product(
-                    name: "Byte",
-                    package: "byte",
-                    condition: .when(traits: ["RFC8446StandardLibraryIntegration"])
-                ),
+                .product(name: "Byte", package: "byte"),
             ]
         ),
         .testTarget(
