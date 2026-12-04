@@ -2,11 +2,11 @@
 
 func hex(_ string: String) -> [Byte] {
     var nibbles: [UInt8] = []
-    for scalar in string.unicodeScalars {
-        switch scalar {
-        case "0"..."9": nibbles.append(UInt8(scalar.value - 0x30))
-        case "a"..."f": nibbles.append(UInt8(scalar.value - 0x61 + 10))
-        case "A"..."F": nibbles.append(UInt8(scalar.value - 0x41 + 10))
+    for unit in string.utf8 {
+        switch unit {
+        case UInt8(ascii: "0")...UInt8(ascii: "9"): nibbles.append(unit - 0x30)
+        case UInt8(ascii: "a")...UInt8(ascii: "f"): nibbles.append(unit - 0x61 + 10)
+        case UInt8(ascii: "A")...UInt8(ascii: "F"): nibbles.append(unit - 0x41 + 10)
         default: continue
         }
     }
@@ -159,7 +159,7 @@ extension RFC8448 {
         """
     )
 
-    static let derivedForMaster = hex(
+    static let derivedForMasterSecret = hex(
         """
         43 de 77 e0 c7 77 13 85 9a 94 4d b9 db 25 90 b5 31 90 a6 5b 3e e2 e4
         f1 2d d7 a0 bb 7c e2 54 b4
@@ -205,7 +205,7 @@ extension RFC8448 {
         """
     )
 
-    static let exporterMaster = hex(
+    static let exporterMasterSecret = hex(
         """
         fe 22 f8 81 17 6e da 18 eb 8f 44 52 9e 67 92 c5 0c 9a 3f 89 45 2f 68
         d8 ae 31 1b 43 09 d3 cf 50
@@ -230,7 +230,7 @@ extension RFC8448 {
         """
     )
 
-    static let resumptionMaster = hex(
+    static let resumptionMasterSecret = hex(
         """
         7d f2 35 f2 03 1d 2a 05 12 87 d0 2b 02 41 b0 bf da f8 6c c8 56 23 1f
         2d 5a ba 46 c4 34 ec 19 6c

@@ -2,11 +2,10 @@ import Testing
 
 @testable import IETF_RFC_8446
 
-@Suite("RFC 8446 TLS 1.3 Tests")
-struct RFC8446Tests {
+enum `IETF.RFC.8446.ProtocolVersion Tests` {}
 
-    @Suite("Protocol Version Tests")
-    struct ProtocolVersionTests {
+extension `IETF.RFC.8446.ProtocolVersion Tests` {
+    @Suite struct Unit {
         @Test
         func `TLS version values`() {
             #expect(IETF.RFC.`8446`.ProtocolVersion.tls1_0.rawValue == 0x0301)
@@ -32,9 +31,12 @@ struct RFC8446Tests {
             #expect(IETF.RFC.`8446`.ProtocolVersion.tls1_2 < IETF.RFC.`8446`.ProtocolVersion.tls1_3)
         }
     }
+}
 
-    @Suite("Content Type Tests")
-    struct ContentTypeTests {
+enum `IETF.RFC.8446.ContentType Tests` {}
+
+extension `IETF.RFC.8446.ContentType Tests` {
+    @Suite struct Unit {
         @Test
         func `Content type values`() {
             #expect(IETF.RFC.`8446`.ContentType.invalid.rawValue == 0)
@@ -44,9 +46,12 @@ struct RFC8446Tests {
             #expect(IETF.RFC.`8446`.ContentType.applicationData.rawValue == 23)
         }
     }
+}
 
-    @Suite("Record Tests")
-    struct RecordTests {
+enum `IETF.RFC.8446.Record Tests` {}
+
+extension `IETF.RFC.8446.Record Tests` {
+    @Suite struct Unit {
         @Test
         func `Create TLS record`() throws {
             let record = try IETF.RFC.`8446`.Record(
@@ -109,9 +114,12 @@ struct RFC8446Tests {
             #expect(IETF.RFC.`8446`.Record.Limits.headerSize == 5)
         }
     }
+}
 
-    @Suite("Cipher Suite Tests")
-    struct CipherSuiteTests {
+enum `IETF.RFC.8446.CipherSuite Tests` {}
+
+extension `IETF.RFC.8446.CipherSuite Tests` {
+    @Suite struct Unit {
         @Test
         func `TLS 1.3 cipher suite values`() {
             #expect(IETF.RFC.`8446`.CipherSuite.aes128GcmSha256.rawValue == 0x1301)
@@ -133,9 +141,12 @@ struct RFC8446Tests {
             #expect(cs.keyLength == 32)
         }
     }
+}
 
-    @Suite("Alert Tests")
-    struct AlertTests {
+enum `IETF.RFC.8446.Alert Tests` {}
+
+extension `IETF.RFC.8446.Alert Tests` {
+    @Suite struct Unit {
         @Test
         func `Alert level values`() {
             #expect(IETF.RFC.`8446`.Alert.Level.warning.rawValue == 1)
@@ -168,9 +179,10 @@ struct RFC8446Tests {
             #expect(buffer[1] == Byte(bitPattern: 0))
         }
     }
+}
 
-    @Suite("Handshake Tests")
-    struct HandshakeTests {
+extension `IETF.RFC.8446.Handshake.Message Tests` {
+    @Suite struct Unit {
         @Test
         func `Handshake message type values`() {
             #expect(IETF.RFC.`8446`.Handshake.MessageType.clientHello.rawValue == 1)
@@ -196,17 +208,18 @@ struct RFC8446Tests {
             #expect(buffer[3] == Byte(bitPattern: 5))
         }
     }
+}
 
-    @Suite("Extension Tests")
-    struct ExtensionTests {
+extension `IETF.RFC.8446.Extension.Data Tests` {
+    @Suite struct Unit {
         @Test
         func `Extension type values`() {
-            #expect(IETF.RFC.`8446`.Extension.ExtensionType.serverName.rawValue == 0)
-            #expect(IETF.RFC.`8446`.Extension.ExtensionType.supportedGroups.rawValue == 10)
-            #expect(IETF.RFC.`8446`.Extension.ExtensionType.signatureAlgorithms.rawValue == 13)
-            #expect(IETF.RFC.`8446`.Extension.ExtensionType.alpn.rawValue == 16)
-            #expect(IETF.RFC.`8446`.Extension.ExtensionType.supportedVersions.rawValue == 43)
-            #expect(IETF.RFC.`8446`.Extension.ExtensionType.keyShare.rawValue == 51)
+            #expect(IETF.RFC.`8446`.ExtensionType.serverName.rawValue == 0)
+            #expect(IETF.RFC.`8446`.ExtensionType.supportedGroups.rawValue == 10)
+            #expect(IETF.RFC.`8446`.ExtensionType.signatureAlgorithms.rawValue == 13)
+            #expect(IETF.RFC.`8446`.ExtensionType.alpn.rawValue == 16)
+            #expect(IETF.RFC.`8446`.ExtensionType.supportedVersions.rawValue == 43)
+            #expect(IETF.RFC.`8446`.ExtensionType.keyShare.rawValue == 51)
         }
 
         @Test

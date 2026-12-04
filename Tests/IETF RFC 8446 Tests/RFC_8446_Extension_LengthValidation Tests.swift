@@ -306,9 +306,9 @@ extension `IETF.RFC.8446.Extension.Padding Tests` {
             #expect(bound.extensionData.data.count == 0xFFFF)
         }
 
-        @Test func `init rejects negative and oversize padding lengths`() {
-            #expect(throws: IETF.RFC.`8446`.Extension.Padding.Error.invalidPaddingLength(-1)) {
-                _ = try IETF.RFC.`8446`.Extension.Padding(length: -1)
+        @Test func `init rejects oversize padding lengths`() {
+            #expect(throws: IETF.RFC.`8446`.Extension.Padding.Error.invalidPaddingLength(0x1_0000)) {
+                _ = try IETF.RFC.`8446`.Extension.Padding(length: Cardinal(0x1_0000))
             }
             #expect(throws: IETF.RFC.`8446`.Extension.Padding.Error.invalidPaddingLength(0x1_0000)) {
                 _ = try IETF.RFC.`8446`.Extension.Padding(
