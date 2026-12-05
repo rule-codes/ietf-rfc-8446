@@ -44,7 +44,7 @@ let package = Package(
             branch: "main"
         ),
 
-        .package(url: "https://github.com/apple/swift-crypto.git", from: "5.0.0"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-2104", branch: "main"),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
     ],
     targets: [
@@ -69,7 +69,7 @@ let package = Package(
             name: "IETF RFC 8446 Tests",
             dependencies: [
                 .target(name: "IETF RFC 8446"),
-                .product(name: "Crypto", package: "swift-crypto"),
+                .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "Binary", package: "binary"),
             ]
         ),

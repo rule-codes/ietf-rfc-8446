@@ -1,39 +1,28 @@
-import Crypto
-import Foundation
+import IETF_RFC_2104
 
 @testable import IETF_RFC_8446
 
 extension IETF.RFC.`8446`.KeySchedule.Witness {
 
+    /// SHA-256 and HKDF (RFC 5869) over the fleet's own HMAC (RFC 2104) and SHA-256 (FIPS 180-4).
     static var sha256: IETF.RFC.`8446`.KeySchedule.Witness {
-        IETF.RFC.`8446`.KeySchedule.Witness(
+        let hmac = IETF.RFC.`2104`.HMAC(.sha256)
+        return IETF.RFC.`8446`.KeySchedule.Witness(
             hashLength: 32,
             hash: { message in
-                let digest = SHA256.hash(data: Data(message.map(\.underlying)))
-                return digest.map(Byte.init(bitPattern:))
+                hmac.hash(message.map(\.underlying)).map(Byte.init(bitPattern:))
             },
             extract: { salt, ikm in
-
-                let key = SymmetricKey(data: Data(salt.map(\.underlying)))
-                let mac = HMAC<SHA256>.authenticationCode(
-                    for: Data(ikm.map(\.underlying)),
-                    using: key
-                )
-                return Array(mac).map(Byte.init(bitPattern:))
+                hmac.code(for: ikm.map(\.underlying), key: salt.map(\.underlying)).map(Byte.init(bitPattern:))
             },
             expand: { prk, info, length in
-
-                let key = SymmetricKey(data: Data(prk.map(\.underlying)))
+                let key = prk.map(\.underlying)
                 let infoBytes = info.map(\.underlying)
                 var okm: [UInt8] = []
                 var previousBlock: [UInt8] = []
                 var counter: UInt8 = 1
                 while okm.count < length {
-                    var input = previousBlock
-                    input.append(contentsOf: infoBytes)
-                    input.append(counter)
-                    let block = HMAC<SHA256>.authenticationCode(for: Data(input), using: key)
-                    previousBlock = Array(block)
+                    previousBlock = hmac.code(for: previousBlock + infoBytes + [counter], key: key)
                     okm.append(contentsOf: previousBlock)
                     counter &+= 1
                 }
