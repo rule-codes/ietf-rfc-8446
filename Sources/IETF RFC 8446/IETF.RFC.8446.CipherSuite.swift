@@ -77,7 +77,7 @@ extension IETF.RFC.`8446`.CipherSuite: CustomStringConvertible {
 
         default:
             return
-                "CipherSuite(\(rawValue.formatted(Radix.Formatter.hex.zeroPadded(width: 4).prefix)))"
+                "CipherSuite(\(rawValue.formatted(Radix.Formatter.hex.padded(width: Cardinal(UInt(4))).prefix)))"
         }
     }
 }
