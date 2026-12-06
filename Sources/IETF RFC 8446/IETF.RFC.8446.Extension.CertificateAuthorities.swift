@@ -47,9 +47,8 @@ extension IETF.RFC.`8446`.Extension.CertificateAuthorities: Binary.Serializable 
         do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector16()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
-            var authorities: [[Byte]] = []
-            while !sub.isAtEnd {
-                authorities.append(try sub.vector16())
+            let authorities = try sub.elements(minimumSize: 2) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                try cursor.vector16()
             }
             try reader.expectEnd()
             self.init(__unchecked: (), authorities: authorities)

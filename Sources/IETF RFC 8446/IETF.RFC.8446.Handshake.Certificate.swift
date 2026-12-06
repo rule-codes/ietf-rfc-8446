@@ -47,13 +47,13 @@ extension IETF.RFC.`8446`.Handshake.Certificate: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         let context: [Byte]
-        var entries: [Entry] = []
+        let entries: [Entry]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             context = try reader.vector8()
             let entriesBlock = try reader.vector24()
             var sub = IETF.RFC.`8446`.Wire.Reader(entriesBlock)
-            while !sub.isAtEnd {
-                entries.append(try IETF.RFC.`8446`.Handshake.Certificate.Entry(reading: &sub))
+            entries = try sub.elements(minimumSize: 5) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                try IETF.RFC.`8446`.Handshake.Certificate.Entry(reading: &cursor)
             }
             try reader.expectEnd()
         } catch {

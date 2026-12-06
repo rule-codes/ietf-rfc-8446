@@ -79,19 +79,31 @@ extension IETF.RFC.`8446`.Wire.Reader {
     mutating func uint16List() throws(IETF.RFC.`8446`.Wire.Error) -> [UInt16] {
         let block = try vector16()
         var sub = IETF.RFC.`8446`.Wire.Reader(block)
-        var values: [UInt16] = []
-        while !sub.isAtEnd {
-            values.append(try sub.uint16())
+        return try sub.elements(minimumSize: 2) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+            try cursor.uint16()
         }
-        return values
     }
 
     mutating func extensions() throws(IETF.RFC.`8446`.Wire.Error) -> [IETF.RFC.`8446`.Extension.Data] {
         let block = try vector16()
         var sub = IETF.RFC.`8446`.Wire.Reader(block)
-        var result: [IETF.RFC.`8446`.Extension.Data] = []
-        while !sub.isAtEnd {
-            result.append(try IETF.RFC.`8446`.Extension.Data(reading: &sub))
+        return try sub.elements(minimumSize: 4) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+            try IETF.RFC.`8446`.Extension.Data(reading: &cursor)
+        }
+    }
+
+    /// Reads elements until the reader is at its end.
+    ///
+    /// `minimumSize` is the fewest bytes one element takes on the wire, so
+    /// `remaining / minimumSize` bounds the element count from above.
+    mutating func elements<Element>(
+        minimumSize: Int,
+        _ read: (inout Self) throws(IETF.RFC.`8446`.Wire.Error) -> Element
+    ) throws(IETF.RFC.`8446`.Wire.Error) -> [Element] {
+        var result: [Element] = []
+        result.reserveCapacity(remaining / minimumSize)
+        while !isAtEnd {
+            result.append(try read(&self))
         }
         return result
     }

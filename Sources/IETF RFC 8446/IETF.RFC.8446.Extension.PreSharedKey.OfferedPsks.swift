@@ -58,19 +58,19 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializabl
     ) throws(IETF.RFC.`8446`.Extension.PreSharedKey.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        var identities: [IETF.RFC.`8446`.Extension.PreSharedKey.Identity] = []
-        var binders: [[Byte]] = []
+        let identities: [IETF.RFC.`8446`.Extension.PreSharedKey.Identity]
+        let binders: [[Byte]]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             let identitiesBlock = try reader.vector16()
             var identitiesReader = IETF.RFC.`8446`.Wire.Reader(identitiesBlock)
-            while !identitiesReader.isAtEnd {
-                identities.append(try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(reading: &identitiesReader))
+            identities = try identitiesReader.elements(minimumSize: 6) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(reading: &cursor)
             }
 
             let bindersBlock = try reader.vector16()
             var bindersReader = IETF.RFC.`8446`.Wire.Reader(bindersBlock)
-            while !bindersReader.isAtEnd {
-                binders.append(try bindersReader.vector8())
+            binders = try bindersReader.elements(minimumSize: 1) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                try cursor.vector8()
             }
 
             try reader.expectEnd()

@@ -31,7 +31,7 @@ extension IETF.RFC.`8446`.KeySchedule {
 }
 
 extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
-    public static let prefix: [Byte] = Array("tls13 ".utf8).map(Byte.init(bitPattern:))
+    public static let prefix: [Byte] = "tls13 ".utf8.map(Byte.init(bitPattern:))
 }
 
 extension IETF.RFC.`8446`.KeySchedule.HkdfLabel: Binary.Serializable {

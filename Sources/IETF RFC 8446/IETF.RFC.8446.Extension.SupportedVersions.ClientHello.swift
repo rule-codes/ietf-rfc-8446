@@ -34,12 +34,12 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
     ) throws(IETF.RFC.`8446`.Extension.SupportedVersions.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        var versions: [IETF.RFC.`8446`.ProtocolVersion] = []
+        let versions: [IETF.RFC.`8446`.ProtocolVersion]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector8()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
-            while !sub.isAtEnd {
-                versions.append(IETF.RFC.`8446`.ProtocolVersion(rawValue: try sub.uint16()))
+            versions = try sub.elements(minimumSize: 2) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                IETF.RFC.`8446`.ProtocolVersion(rawValue: try cursor.uint16())
             }
             try reader.expectEnd()
         } catch {

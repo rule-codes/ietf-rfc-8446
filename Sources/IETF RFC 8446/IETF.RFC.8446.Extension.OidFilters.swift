@@ -37,12 +37,12 @@ extension IETF.RFC.`8446`.Extension.OidFilters: Binary.Serializable {
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        var filters: [Filter] = []
+        let filters: [Filter]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector16()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
-            while !sub.isAtEnd {
-                filters.append(try IETF.RFC.`8446`.Extension.OidFilters.Filter(reading: &sub))
+            filters = try sub.elements(minimumSize: 3) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                try IETF.RFC.`8446`.Extension.OidFilters.Filter(reading: &cursor)
             }
             try reader.expectEnd()
         } catch {

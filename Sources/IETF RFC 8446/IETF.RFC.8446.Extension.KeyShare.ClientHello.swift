@@ -33,12 +33,12 @@ extension IETF.RFC.`8446`.Extension.KeyShare.ClientHello: Binary.Serializable {
     ) throws(IETF.RFC.`8446`.Extension.KeyShare.Error)
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
-        var entries: [IETF.RFC.`8446`.Extension.KeyShare.Entry] = []
+        let entries: [IETF.RFC.`8446`.Extension.KeyShare.Entry]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             let block = try reader.vector16()
             var sub = IETF.RFC.`8446`.Wire.Reader(block)
-            while !sub.isAtEnd {
-                entries.append(try IETF.RFC.`8446`.Extension.KeyShare.Entry(reading: &sub))
+            entries = try sub.elements(minimumSize: 4) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                try IETF.RFC.`8446`.Extension.KeyShare.Entry(reading: &cursor)
             }
             try reader.expectEnd()
         } catch {

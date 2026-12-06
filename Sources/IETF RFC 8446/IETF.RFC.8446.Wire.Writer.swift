@@ -44,6 +44,7 @@ extension IETF.RFC.`8446`.Wire {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
         var block: [Byte] = []
+        block.reserveCapacity(values.count * 2)
         for value in values {
             block.append(contentsOf: value.bytes(endianness: .big))
         }
