@@ -1,6 +1,6 @@
 # ietf-rfc-8446
 
-Use this package when you build or parse TLS 1.3 wire structures, or derive TLS 1.3 secrets, and bring your own cryptography. Start from `IETF.RFC.`8446`.Record` for the record layer, `IETF.RFC.`8446`.Handshake.Message` and the message types under `IETF.RFC.`8446`.Handshake`, such as `IETF.RFC.`8446`.Handshake.ClientHello`, for the handshake, and `IETF.RFC.`8446`.KeySchedule` for secrets. It doesn't run a handshake, protect records or check signatures. Certificate entries carry the certificate as opaque bytes; to read them, use swift-rfc-5280.
+Use this package when you build or parse TLS 1.3 wire structures, or derive TLS 1.3 secrets, and bring your own cryptography. Start from `IETF.RFC.`8446`.Record` for the record layer, `IETF.RFC.`8446`.Handshake.Message` and the message types under `IETF.RFC.`8446`.Handshake`, such as `IETF.RFC.`8446`.Handshake.ClientHello`, for the handshake, and `IETF.RFC.`8446`.KeySchedule` for secrets. It doesn't run a handshake, protect records or check signatures. Certificate entries carry the certificate as opaque bytes; to read them, use ietf-rfc-5280.
 
 ## Laws
 
