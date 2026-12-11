@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.KeyShare {
 
-    public struct ClientHello: Sendable, Hashable {
+    @frozen public struct ClientHello: Sendable, Hashable {
 
         public let clientShares: [Entry]
 

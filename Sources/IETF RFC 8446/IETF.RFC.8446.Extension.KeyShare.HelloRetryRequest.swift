@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.KeyShare {
 
-    public struct HelloRetryRequest: Sendable, Hashable {
+    @frozen public struct HelloRetryRequest: Sendable, Hashable {
 
         public let selectedGroup: IETF.RFC.`8446`.Extension.NamedGroup
 

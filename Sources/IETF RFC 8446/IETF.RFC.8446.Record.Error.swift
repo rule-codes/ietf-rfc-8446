@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Record {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case fragmentTooLarge(_ size: Int)
 

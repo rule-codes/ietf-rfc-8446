@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    public struct Data: Sendable, Hashable {
+    @frozen public struct Data: Sendable, Hashable {
 
         public let type: IETF.RFC.`8446`.ExtensionType
 

@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension.Data {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case truncated
 

@@ -4,7 +4,6 @@ import IETF_RFC_2104
 
 extension IETF.RFC.`8446`.KeySchedule.Witness {
 
-    /// SHA-256 and HKDF (RFC 5869) over the fleet's own HMAC (RFC 2104) and SHA-256 (FIPS 180-4).
     static var sha256: IETF.RFC.`8446`.KeySchedule.Witness {
         let hmac = IETF.RFC.`2104`.HMAC(.sha256)
         return IETF.RFC.`8446`.KeySchedule.Witness(

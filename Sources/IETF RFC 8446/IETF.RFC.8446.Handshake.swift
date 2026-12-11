@@ -1,4 +1,4 @@
 extension IETF.RFC.`8446` {
 
-    public enum Handshake {}
+    @frozen public enum Handshake {}
 }

@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.EarlyData {
 
-    public struct Indication: Sendable, Hashable {
+    @frozen public struct Indication: Sendable, Hashable {
 
         public init() {}
     }

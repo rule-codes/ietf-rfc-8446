@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    public struct CertificateVerify: Sendable, Hashable {
+    @frozen public struct CertificateVerify: Sendable, Hashable {
 
         public let algorithm: IETF.RFC.`8446`.Extension.SignatureScheme
 

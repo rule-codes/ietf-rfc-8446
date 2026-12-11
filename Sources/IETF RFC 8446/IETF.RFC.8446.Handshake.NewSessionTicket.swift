@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    public struct NewSessionTicket: Sendable, Hashable {
+    @frozen public struct NewSessionTicket: Sendable, Hashable {
 
         public let ticketLifetime: UInt32
 

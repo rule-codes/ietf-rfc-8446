@@ -1,11 +1,8 @@
 extension IETF.RFC.`8446`.KeySchedule {
 
-    /// Which kind of pre-shared key a binder key is derived for (RFC 8446, section 7.1).
-    public enum Binder: Sendable, Hashable {
-        /// A key established outside TLS: the label "ext binder".
+    @frozen public enum Binder: Sendable, Hashable {
         case external
 
-        /// A key from an earlier connection's NewSessionTicket: the label "res binder".
         case resumption
     }
 }

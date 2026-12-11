@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    public struct Cookie: Sendable, Hashable {
+    @frozen public struct Cookie: Sendable, Hashable {
 
         public let cookie: [Byte]
 

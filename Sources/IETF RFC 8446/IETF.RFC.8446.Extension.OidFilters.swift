@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    public struct OidFilters: Sendable, Hashable {
+    @frozen public struct OidFilters: Sendable, Hashable {
 
         public let filters: [Filter]
 

@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.KeySchedule {
 
-    public struct Transcript: Sendable, Hashable {
+    @frozen public struct Transcript: Sendable, Hashable {
 
         public private(set) var messages: [Byte]
 

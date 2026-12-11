@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.KeySchedule {
 
-    public enum Label {}
+    @frozen public enum Label {}
 }
 
 extension IETF.RFC.`8446`.KeySchedule.Label {

@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446` {
 
-    public struct Alert: Sendable, Hashable, Codable {
+    @frozen public struct Alert: Sendable, Hashable, Codable {
 
         public let level: Level
 

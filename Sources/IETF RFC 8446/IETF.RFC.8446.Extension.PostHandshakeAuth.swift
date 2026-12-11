@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    public struct PostHandshakeAuth: Sendable, Hashable {
+    @frozen public struct PostHandshakeAuth: Sendable, Hashable {
 
         public init() {}
     }

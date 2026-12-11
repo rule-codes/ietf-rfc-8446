@@ -92,10 +92,6 @@ extension IETF.RFC.`8446`.Wire.Reader {
         }
     }
 
-    /// Reads elements until the reader is at its end.
-    ///
-    /// `minimumSize` is the fewest bytes one element takes on the wire, so
-    /// `remaining / minimumSize` bounds the element count from above.
     mutating func elements<Element>(
         minimumSize: Int,
         _ read: (inout Self) throws(IETF.RFC.`8446`.Wire.Error) -> Element

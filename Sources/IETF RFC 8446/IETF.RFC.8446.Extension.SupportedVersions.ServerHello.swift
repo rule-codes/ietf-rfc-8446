@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.SupportedVersions {
 
-    public struct ServerHello: Sendable, Hashable {
+    @frozen public struct ServerHello: Sendable, Hashable {
 
         public let selectedVersion: IETF.RFC.`8446`.ProtocolVersion
 

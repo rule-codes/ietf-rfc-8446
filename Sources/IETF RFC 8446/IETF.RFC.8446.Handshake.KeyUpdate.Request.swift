@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Handshake.KeyUpdate {
 
-    public struct Request: RawRepresentable, Sendable, Hashable, Codable {
+    @frozen public struct Request: RawRepresentable, Sendable, Hashable, Codable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

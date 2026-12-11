@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension {
 
-    public enum PreSharedKey {}
+    @frozen public enum PreSharedKey {}
 }
 
 extension IETF.RFC.`8446`.Extension.PreSharedKey {
