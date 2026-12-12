@@ -64,8 +64,8 @@ extension IETF.RFC.`8446`.Handshake.NewSessionTicket: Binary.Serializable {
         _ ticket: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: ticket.ticketLifetime.bytes(endianness: .big))
-        buffer.append(contentsOf: ticket.ticketAgeAdd.bytes(endianness: .big))
+        ticket.ticketLifetime.bytes(into: &buffer, endianness: .big)
+        ticket.ticketAgeAdd.bytes(into: &buffer, endianness: .big)
         IETF.RFC.`8446`.Wire.appendVector8(ticket.ticketNonce, into: &buffer)
         IETF.RFC.`8446`.Wire.appendVector16(ticket.ticket, into: &buffer)
         IETF.RFC.`8446`.Wire.appendExtensions(ticket.extensions, into: &buffer)

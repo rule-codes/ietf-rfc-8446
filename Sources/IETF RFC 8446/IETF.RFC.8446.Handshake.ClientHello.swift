@@ -90,14 +90,14 @@ extension IETF.RFC.`8446`.Handshake.ClientHello: Binary.Serializable {
         let version: UInt16
         let random: [Byte]
         let sessionID: [Byte]
-        let suites: [UInt16]
+        let suites: [IETF.RFC.`8446`.CipherSuite]
         let compression: [Byte]
         let extensions: [IETF.RFC.`8446`.Extension.Data]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             version = try reader.uint16()
             random = try reader.take(32)
             sessionID = try reader.vector8()
-            suites = try reader.uint16List()
+            suites = try reader.uint16List(IETF.RFC.`8446`.CipherSuite.init(rawValue:))
             compression = try reader.vector8()
             extensions = try reader.extensions()
             try reader.expectEnd()
@@ -111,7 +111,7 @@ extension IETF.RFC.`8446`.Handshake.ClientHello: Binary.Serializable {
             legacyVersion: IETF.RFC.`8446`.ProtocolVersion(rawValue: version),
             random: random,
             legacySessionID: sessionID,
-            cipherSuites: suites.map(IETF.RFC.`8446`.CipherSuite.init(rawValue:)),
+            cipherSuites: suites,
             legacyCompressionMethods: compression,
             extensions: extensions
         )

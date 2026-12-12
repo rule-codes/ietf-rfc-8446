@@ -63,6 +63,6 @@ extension IETF.RFC.`8446`.ProtocolVersion: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: [Byte](value.rawValue, endianness: .big))
+        value.rawValue.bytes(into: &buffer, endianness: .big)
     }
 }

@@ -61,14 +61,12 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializabl
         let identities: [IETF.RFC.`8446`.Extension.PreSharedKey.Identity]
         let binders: [[Byte]]
         do throws(IETF.RFC.`8446`.Wire.Error) {
-            let identitiesBlock = try reader.vector16()
-            var identitiesReader = IETF.RFC.`8446`.Wire.Reader(identitiesBlock)
+            var identitiesReader = try reader.block16()
             identities = try identitiesReader.elements(minimumSize: 6) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
                 try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(reading: &cursor)
             }
 
-            let bindersBlock = try reader.vector16()
-            var bindersReader = IETF.RFC.`8446`.Wire.Reader(bindersBlock)
+            var bindersReader = try reader.block16()
             binders = try bindersReader.elements(minimumSize: 1) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
                 try cursor.vector8()
             }
@@ -80,13 +78,14 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializabl
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+        for identity in identities {
+            _ = try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(
+                identity: identity.identity,
+                obfuscatedTicketAge: identity.obfuscatedTicketAge
+            )
+        }
         try self.init(
-            identities: identities.map { identity throws(IETF.RFC.`8446`.Extension.PreSharedKey.Error) in
-                try IETF.RFC.`8446`.Extension.PreSharedKey.Identity(
-                    identity: identity.identity,
-                    obfuscatedTicketAge: identity.obfuscatedTicketAge
-                )
-            },
+            identities: identities,
             binders: binders
         )
     }

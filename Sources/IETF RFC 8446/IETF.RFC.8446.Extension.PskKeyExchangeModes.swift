@@ -37,14 +37,12 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         do throws(IETF.RFC.`8446`.Wire.Error) {
-            let modeBytes = try reader.vector8()
+            var modes = try reader.block8()
+            let keModes = try modes.elements(minimumSize: 1) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
+                IETF.RFC.`8446`.Extension.PskKeyExchangeMode(rawValue: try cursor.byte())
+            }
             try reader.expectEnd()
-            self.init(
-                __unchecked: (),
-                keModes: modeBytes.map {
-                    IETF.RFC.`8446`.Extension.PskKeyExchangeMode(rawValue: $0.underlying)
-                }
-            )
+            self.init(__unchecked: (), keModes: keModes)
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)

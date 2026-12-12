@@ -17,8 +17,7 @@ extension IETF.RFC.`8446`.KeySchedule {
         context: [Byte],
         length: UInt16
     ) throws(HkdfLabel.Error) -> [Byte] {
-        let hkdfLabel = try HkdfLabel(length: length, label: label, context: context)
-        return witness.expand(secret, hkdfLabel.bytes, Int(length))
+        try witness.expand(secret, HkdfLabel.bytes(length: length, label: label, context: context), Int(length))
     }
 
     public static func deriveSecret(

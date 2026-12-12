@@ -17,7 +17,7 @@ extension IETF.RFC.`8446`.Extension.EarlyData.Ticket: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: value.maxEarlyDataSize.bytes(endianness: .big))
+        value.maxEarlyDataSize.bytes(into: &buffer, endianness: .big)
     }
 
     public init<Bytes: Swift::Collection>(

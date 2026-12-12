@@ -23,10 +23,29 @@ extension IETF.RFC.`8446`.KeySchedule {
         }
 
         public init(length: UInt16, label: some StringProtocol, context: [Byte]) throws(Error) {
-            var full = Self.prefix
-            full.append(contentsOf: label.utf8.map(Byte.init(bitPattern:)))
+            var full: [Byte] = []
+            full.reserveCapacity(Self.prefix.count + label.utf8.count)
+            full.append(contentsOf: Self.prefix)
+            full.append(contentsOf: label.utf8.lazy.map(Byte.init(bitPattern:)))
             try self.init(length: length, label: full, context: context)
         }
+    }
+}
+
+extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
+    static func bytes(length: UInt16, label: some StringProtocol, context: [Byte]) throws(Error) -> [Byte] {
+        let count = prefix.count + label.utf8.count
+        guard (7...255).contains(count) else { throw .invalidLabelLength(count) }
+        guard context.count <= 255 else { throw .invalidContextLength(context.count) }
+        var bytes: [Byte] = []
+        bytes.reserveCapacity(4 + count + context.count)
+        length.bytes(into: &bytes, endianness: .big)
+        bytes.append(Byte(UInt8(count)))
+        bytes.append(contentsOf: prefix)
+        bytes.append(contentsOf: label.utf8.lazy.map(Byte.init(bitPattern:)))
+        bytes.append(Byte(UInt8(context.count)))
+        bytes.append(contentsOf: context)
+        return bytes
     }
 }
 
@@ -39,7 +58,7 @@ extension IETF.RFC.`8446`.KeySchedule.HkdfLabel: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: value.length.bytes(endianness: .big))
+        value.length.bytes(into: &buffer, endianness: .big)
         IETF.RFC.`8446`.Wire.appendVector8(value.label, into: &buffer)
         IETF.RFC.`8446`.Wire.appendVector8(value.context, into: &buffer)
     }

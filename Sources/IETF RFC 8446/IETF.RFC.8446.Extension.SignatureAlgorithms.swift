@@ -38,14 +38,9 @@ extension IETF.RFC.`8446`.Extension.SignatureAlgorithms: Binary.Serializable {
     where Bytes.Element == Byte {
         var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
         do throws(IETF.RFC.`8446`.Wire.Error) {
-            let values = try reader.uint16List()
+            let values = try reader.uint16List(IETF.RFC.`8446`.Extension.SignatureScheme.init(rawValue:))
             try reader.expectEnd()
-            self.init(
-                __unchecked: (),
-                supportedSignatureAlgorithms: values.map(
-                    IETF.RFC.`8446`.Extension.SignatureScheme.init(rawValue:)
-                )
-            )
+            self.init(__unchecked: (), supportedSignatureAlgorithms: values)
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)

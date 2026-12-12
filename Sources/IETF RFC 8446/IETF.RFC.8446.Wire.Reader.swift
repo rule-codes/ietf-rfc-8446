@@ -8,20 +8,27 @@ extension IETF.RFC.`8446`.Wire {
 
         private(set) var index: Int
 
+        private let end: Int
+
         init(_ bytes: [Byte]) {
+            self.init(bytes, from: 0, to: bytes.count)
+        }
+
+        private init(_ bytes: [Byte], from index: Int, to end: Int) {
             self.bytes = bytes
-            self.index = 0
+            self.index = index
+            self.end = end
         }
     }
 }
 
 extension IETF.RFC.`8446`.Wire.Reader {
-    var remaining: Int { bytes.count - index }
+    var remaining: Int { end - index }
 
-    var isAtEnd: Bool { index >= bytes.count }
+    var isAtEnd: Bool { index >= end }
 
     mutating func byte() throws(IETF.RFC.`8446`.Wire.Error) -> UInt8 {
-        guard index < bytes.count else { throw .truncated }
+        guard index < end else { throw .truncated }
         defer { index += 1 }
         return bytes[index].underlying
     }
@@ -56,8 +63,8 @@ extension IETF.RFC.`8446`.Wire.Reader {
     }
 
     mutating func rest() -> [Byte] {
-        let slice = bytes[index..<bytes.count]
-        index = bytes.count
+        let slice = bytes[index..<end]
+        index = end
         return Array(slice)
     }
 
@@ -76,17 +83,36 @@ extension IETF.RFC.`8446`.Wire.Reader {
         return try take(count)
     }
 
-    mutating func uint16List() throws(IETF.RFC.`8446`.Wire.Error) -> [UInt16] {
-        let block = try vector16()
-        var sub = IETF.RFC.`8446`.Wire.Reader(block)
+    mutating func block(_ count: Int) throws(IETF.RFC.`8446`.Wire.Error) -> Self {
+        guard count >= 0 else { throw .lengthOverflow }
+        guard remaining >= count else { throw .truncated }
+        defer { index += count }
+        return Self(bytes, from: index, to: index + count)
+    }
+
+    mutating func block8() throws(IETF.RFC.`8446`.Wire.Error) -> Self {
+        try block(Int(try byte()))
+    }
+
+    mutating func block16() throws(IETF.RFC.`8446`.Wire.Error) -> Self {
+        try block(Int(try uint16()))
+    }
+
+    mutating func block24() throws(IETF.RFC.`8446`.Wire.Error) -> Self {
+        try block(try uint24())
+    }
+
+    mutating func uint16List<Value>(
+        _ value: (UInt16) -> Value
+    ) throws(IETF.RFC.`8446`.Wire.Error) -> [Value] {
+        var sub = try block16()
         return try sub.elements(minimumSize: 2) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
-            try cursor.uint16()
+            value(try cursor.uint16())
         }
     }
 
     mutating func extensions() throws(IETF.RFC.`8446`.Wire.Error) -> [IETF.RFC.`8446`.Extension.Data] {
-        let block = try vector16()
-        var sub = IETF.RFC.`8446`.Wire.Reader(block)
+        var sub = try block16()
         return try sub.elements(minimumSize: 4) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
             try IETF.RFC.`8446`.Extension.Data(reading: &cursor)
         }

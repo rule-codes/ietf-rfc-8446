@@ -44,7 +44,7 @@ extension IETF.RFC.`8446`.Extension.Data: Binary.Serializable {
         ext.type.serialize(into: &buffer)
 
         let length = UInt16(ext.data.count)
-        buffer.append(contentsOf: length.bytes(endianness: .big))
+        length.bytes(into: &buffer, endianness: .big)
 
         buffer.append(contentsOf: ext.data)
     }

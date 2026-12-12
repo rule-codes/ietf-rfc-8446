@@ -32,7 +32,7 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.Identity: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
         IETF.RFC.`8446`.Wire.appendVector16(identity.identity, into: &buffer)
-        buffer.append(contentsOf: identity.obfuscatedTicketAge.bytes(endianness: .big))
+        identity.obfuscatedTicketAge.bytes(into: &buffer, endianness: .big)
     }
 }
 

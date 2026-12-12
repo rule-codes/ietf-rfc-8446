@@ -3,7 +3,8 @@ public import Binary
 extension IETF.RFC.`8446`.KeySchedule {
 
     public static func earlySecret(_ witness: Witness, psk: [Byte]? = nil) -> [Byte] {
-        extract(witness, salt: zeros(witness), ikm: psk ?? zeros(witness))
+        let zeros = zeros(witness)
+        return extract(witness, salt: zeros, ikm: psk ?? zeros)
     }
 
     public static func binderKey(

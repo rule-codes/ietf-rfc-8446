@@ -47,7 +47,7 @@ extension IETF.RFC.`8446`.Record: Binary.Serializable {
         record.legacyVersion.serialize(into: &buffer)
 
         let length = UInt16(record.fragment.count)
-        buffer.append(contentsOf: length.bytes(endianness: .big))
+        length.bytes(into: &buffer, endianness: .big)
 
         buffer.append(contentsOf: record.fragment)
     }
@@ -58,25 +58,15 @@ extension IETF.RFC.`8446`.Record: Binary.Serializable {
             throw Error.truncated(bytes.count)
         }
 
-        var iterator = bytes.makeIterator()
-
-        func next() -> UInt8 {
-            guard let byte = iterator.next() else {
-                preconditionFailure("The header size was checked against the byte count above")
-            }
-            return byte.underlying
+        let bytes = Array(bytes)
+        func byte(_ offset: Int) -> UInt8 {
+            bytes[offset].underlying
         }
 
-        let ct = next()
-        self.contentType = IETF.RFC.`8446`.ContentType(rawValue: ct)
+        self.contentType = IETF.RFC.`8446`.ContentType(rawValue: byte(0))
+        self.legacyVersion = IETF.RFC.`8446`.ProtocolVersion(rawValue: (UInt16(byte(1)) << 8) | UInt16(byte(2)))
 
-        let vHi = next()
-        let vLo = next()
-        self.legacyVersion = IETF.RFC.`8446`.ProtocolVersion(rawValue: (UInt16(vHi) << 8) | UInt16(vLo))
-
-        let lHi = next()
-        let lLo = next()
-        let length = (Int(lHi) << 8) | Int(lLo)
+        let length = (Int(byte(3)) << 8) | Int(byte(4))
 
         guard length <= Limits.maxCiphertextLength else {
             throw Error.fragmentTooLarge(length)
@@ -86,11 +76,6 @@ extension IETF.RFC.`8446`.Record: Binary.Serializable {
             throw Error.truncated(bytes.count)
         }
 
-        var fragment: [Byte] = []
-        fragment.reserveCapacity(length)
-        for _ in 0..<length {
-            fragment.append(Byte(next()))
-        }
-        self.fragment = fragment
+        self.fragment = Array(bytes[Limits.headerSize..<Limits.headerSize + length])
     }
 }

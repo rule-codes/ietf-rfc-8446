@@ -17,7 +17,7 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello: Binary.Serializabl
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: value.selectedIdentity.bytes(endianness: .big))
+        value.selectedIdentity.bytes(into: &buffer, endianness: .big)
     }
 
     public init<Bytes: Swift::Collection>(

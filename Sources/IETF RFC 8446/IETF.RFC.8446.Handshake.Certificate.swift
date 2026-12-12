@@ -50,8 +50,7 @@ extension IETF.RFC.`8446`.Handshake.Certificate: Binary.Serializable {
         let entries: [Entry]
         do throws(IETF.RFC.`8446`.Wire.Error) {
             context = try reader.vector8()
-            let entriesBlock = try reader.vector24()
-            var sub = IETF.RFC.`8446`.Wire.Reader(entriesBlock)
+            var sub = try reader.block24()
             entries = try sub.elements(minimumSize: 5) { cursor throws(IETF.RFC.`8446`.Wire.Error) in
                 try IETF.RFC.`8446`.Handshake.Certificate.Entry(reading: &cursor)
             }
@@ -62,11 +61,12 @@ extension IETF.RFC.`8446`.Handshake.Certificate: Binary.Serializable {
             case .truncated, .lengthOverflow: throw .truncated
             }
         }
+        for entry in entries {
+            _ = try Entry(certificateData: entry.certificateData, extensions: entry.extensions)
+        }
         try self.init(
             certificateRequestContext: context,
-            certificateList: entries.map { entry throws(Error) in
-                try Entry(certificateData: entry.certificateData, extensions: entry.extensions)
-            }
+            certificateList: entries
         )
     }
 }

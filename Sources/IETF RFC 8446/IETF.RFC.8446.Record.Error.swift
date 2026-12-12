@@ -10,13 +10,21 @@ extension IETF.RFC.`8446`.Record {
 
 extension IETF.RFC.`8446`.Record.Error: CustomStringConvertible {
     public var description: String {
+        var text = ""
+        text.reserveCapacity(64)
         switch self {
         case .fragmentTooLarge(let size):
-            return
-                "TLS record fragment too large: \(size) bytes (max \(IETF.RFC.`8446`.Record.Limits.maxPlaintextLength))"
+            text += "TLS record fragment too large: "
+            text += String(size)
+            text += " bytes (max "
+            text += String(IETF.RFC.`8446`.Record.Limits.maxPlaintextLength)
+            text += ")"
 
         case .truncated(let size):
-            return "TLS record truncated: \(size) bytes"
+            text += "TLS record truncated: "
+            text += String(size)
+            text += " bytes"
         }
+        return text
     }
 }

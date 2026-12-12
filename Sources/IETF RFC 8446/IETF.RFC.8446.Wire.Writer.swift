@@ -27,7 +27,7 @@ extension IETF.RFC.`8446`.Wire {
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(contentsOf: UInt16(bytes.count).bytes(endianness: .big))
+        UInt16(bytes.count).bytes(into: &buffer, endianness: .big)
         buffer.append(contentsOf: bytes)
     }
 
@@ -46,7 +46,7 @@ extension IETF.RFC.`8446`.Wire {
         var block: [Byte] = []
         block.reserveCapacity(values.count * 2)
         for value in values {
-            block.append(contentsOf: value.bytes(endianness: .big))
+            value.bytes(into: &block, endianness: .big)
         }
         appendVector16(block, into: &buffer)
     }
