@@ -5,66 +5,66 @@
     import Testing
 
     extension Allocations {
-        nonisolated(unsafe) static let extensionCertificateAuthorities: [Byte] = valid { try IETF.RFC.`8446`.Extension.CertificateAuthorities(authorities: [[Byte(1), Byte(2)]]) }
+        static let extensionCertificateAuthorities: [Byte] = valid { try IETF.RFC.`8446`.Extension.CertificateAuthorities(authorities: [[Byte(1), Byte(2)]]) }
 
-        nonisolated(unsafe) static let extensionCookie: [Byte] = valid { try IETF.RFC.`8446`.Extension.Cookie(cookie: [Byte(1)]) }
+        static let extensionCookie: [Byte] = valid { try IETF.RFC.`8446`.Extension.Cookie(cookie: [Byte(1)]) }
 
-        nonisolated(unsafe) static let extensionData: [Byte] = valid { try IETF.RFC.`8446`.Extension.Data(type: .init(rawValue: 1), data: [Byte(1)]) }
+        static let extensionData: [Byte] = valid { try IETF.RFC.`8446`.Extension.Data(type: .init(rawValue: 1), data: [Byte(1)]) }
 
-        nonisolated(unsafe) static let extensionEarlyDataIndication: [Byte] = valid { try IETF.RFC.`8446`.Extension.EarlyData.Indication() }
+        static let extensionEarlyDataIndication: [Byte] = valid { try IETF.RFC.`8446`.Extension.EarlyData.Indication() }
 
-        nonisolated(unsafe) static let extensionEarlyDataTicket: [Byte] = valid { try IETF.RFC.`8446`.Extension.EarlyData.Ticket(maxEarlyDataSize: 1) }
+        static let extensionEarlyDataTicket: [Byte] = valid { try IETF.RFC.`8446`.Extension.EarlyData.Ticket(maxEarlyDataSize: 1) }
 
-        nonisolated(unsafe) static let extensionKeyShareClientHello: [Byte] = valid {
+        static let extensionKeyShareClientHello: [Byte] = valid {
             try IETF.RFC.`8446`.Extension.KeyShare.ClientHello(clientShares: [IETF.RFC.`8446`.Extension.KeyShare.Entry(group: .x25519, keyExchange: [Byte(1)])])
         }
 
-        nonisolated(unsafe) static let extensionKeyShareHelloRetryRequest: [Byte] = valid { try IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest(selectedGroup: .x25519) }
+        static let extensionKeyShareHelloRetryRequest: [Byte] = valid { try IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest(selectedGroup: .x25519) }
 
-        nonisolated(unsafe) static let extensionKeyShareServerHello: [Byte] = valid {
+        static let extensionKeyShareServerHello: [Byte] = valid {
             try IETF.RFC.`8446`.Extension.KeyShare.ServerHello(serverShare: IETF.RFC.`8446`.Extension.KeyShare.Entry(group: .x25519, keyExchange: [Byte(1)]))
         }
 
-        nonisolated(unsafe) static let extensionOidFilters: [Byte] = valid {
+        static let extensionOidFilters: [Byte] = valid {
             try IETF.RFC.`8446`.Extension.OidFilters(filters: [IETF.RFC.`8446`.Extension.OidFilters.Filter(certificateExtensionOID: [Byte(1)], certificateExtensionValues: [Byte(1)])])
         }
 
-        nonisolated(unsafe) static let extensionPadding: [Byte] = valid { try IETF.RFC.`8446`.Extension.Padding(padding: [Byte(0)]) }
+        static let extensionPadding: [Byte] = valid { try IETF.RFC.`8446`.Extension.Padding(padding: [Byte(0)]) }
 
-        nonisolated(unsafe) static let extensionPostHandshakeAuth: [Byte] = valid { try IETF.RFC.`8446`.Extension.PostHandshakeAuth() }
+        static let extensionPostHandshakeAuth: [Byte] = valid { try IETF.RFC.`8446`.Extension.PostHandshakeAuth() }
 
-        nonisolated(unsafe) static let extensionPreSharedKeyOfferedPsks: [Byte] = valid {
+        static let extensionPreSharedKeyOfferedPsks: [Byte] = valid {
             try IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks(
                 identities: [IETF.RFC.`8446`.Extension.PreSharedKey.Identity(identity: [Byte(1)], obfuscatedTicketAge: 1)],
                 binders: [[Byte](repeating: Byte(1), count: 32)]
             )
         }
 
-        nonisolated(unsafe) static let extensionPreSharedKeyServerHello: [Byte] = valid { try IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello(selectedIdentity: 1) }
+        static let extensionPreSharedKeyServerHello: [Byte] = valid { try IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello(selectedIdentity: 1) }
 
-        nonisolated(unsafe) static let extensionPskKeyExchangeModes: [Byte] = valid { try IETF.RFC.`8446`.Extension.PskKeyExchangeModes(keModes: [.pskDheKe]) }
+        static let extensionPskKeyExchangeModes: [Byte] = valid { try IETF.RFC.`8446`.Extension.PskKeyExchangeModes(keModes: [.pskDheKe]) }
 
-        nonisolated(unsafe) static let extensionSignatureAlgorithms: [Byte] = valid { try IETF.RFC.`8446`.Extension.SignatureAlgorithms(supportedSignatureAlgorithms: [.ecdsaSecp256r1Sha256]) }
+        static let extensionSignatureAlgorithms: [Byte] = valid { try IETF.RFC.`8446`.Extension.SignatureAlgorithms(supportedSignatureAlgorithms: [.ecdsaSecp256r1Sha256]) }
 
-        nonisolated(unsafe) static let extensionSignatureAlgorithmsCert: [Byte] = valid { try IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert(supportedSignatureAlgorithms: [.ecdsaSecp256r1Sha256]) }
+        static let extensionSignatureAlgorithmsCert: [Byte] = valid { try IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert(supportedSignatureAlgorithms: [.ecdsaSecp256r1Sha256]) }
 
-        nonisolated(unsafe) static let extensionSupportedGroups: [Byte] = valid { try IETF.RFC.`8446`.Extension.SupportedGroups(namedGroupList: [.x25519]) }
+        static let extensionSupportedGroups: [Byte] = valid { try IETF.RFC.`8446`.Extension.SupportedGroups(namedGroupList: [.x25519]) }
 
-        nonisolated(unsafe) static let extensionSupportedVersionsClientHello: [Byte] = valid { try IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello(versions: [.tls1_3]) }
+        static let extensionSupportedVersionsClientHello: [Byte] = valid { try IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello(versions: [.tls1_3]) }
 
-        nonisolated(unsafe) static let extensionSupportedVersionsServerHello: [Byte] = valid { try IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello(selectedVersion: .tls1_3) }
+        static let extensionSupportedVersionsServerHello: [Byte] = valid { try IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello(selectedVersion: .tls1_3) }
 
-        nonisolated(unsafe) static let handshakeCertificate: [Byte] = valid {
+        static let handshakeCertificate: [Byte] = valid {
             try IETF.RFC.`8446`.Handshake.Certificate(certificateList: [IETF.RFC.`8446`.Handshake.Certificate.Entry(certificateData: [Byte(1)])])
         }
 
-        nonisolated(unsafe) static let handshakeCertificateRequest: [Byte] = valid {
+        static let handshakeCertificateRequest: [Byte] = valid {
             try IETF.RFC.`8446`.Handshake.CertificateRequest(extensions: [IETF.RFC.`8446`.Extension.Data(type: .init(rawValue: 13), data: [Byte(1)])])
         }
 
-        nonisolated(unsafe) static let handshakeCertificateVerify: [Byte] = valid { try IETF.RFC.`8446`.Handshake.CertificateVerify(algorithm: .ecdsaSecp256r1Sha256, signature: [Byte(1)]) }
+        static let handshakeCertificateVerify: [Byte] = valid { try IETF.RFC.`8446`.Handshake.CertificateVerify(algorithm: .ecdsaSecp256r1Sha256, signature: [Byte(1)]) }
 
-        nonisolated(unsafe) static let handshakeClientHello: [Byte] = valid {
+        static let handshakeClientHello: [Byte] = valid {
             try IETF.RFC.`8446`.Handshake.ClientHello(
                 random: [Byte](repeating: Byte(1), count: 32),
                 cipherSuites: [.aes128GcmSha256],
@@ -72,19 +72,19 @@
             )
         }
 
-        nonisolated(unsafe) static let handshakeEncryptedExtensions: [Byte] = valid {
+        static let handshakeEncryptedExtensions: [Byte] = valid {
             try IETF.RFC.`8446`.Handshake.EncryptedExtensions(extensions: [IETF.RFC.`8446`.Extension.Data(type: .init(rawValue: 1), data: [Byte(1)])])
         }
 
-        nonisolated(unsafe) static let handshakeEndOfEarlyData: [Byte] = valid { try IETF.RFC.`8446`.Handshake.EndOfEarlyData() }
+        static let handshakeEndOfEarlyData: [Byte] = valid { try IETF.RFC.`8446`.Handshake.EndOfEarlyData() }
 
-        nonisolated(unsafe) static let handshakeMessage: [Byte] = valid { try IETF.RFC.`8446`.Handshake.Message(type: .clientHello, body: [Byte(1)]) }
+        static let handshakeMessage: [Byte] = valid { try IETF.RFC.`8446`.Handshake.Message(type: .clientHello, body: [Byte(1)]) }
 
-        nonisolated(unsafe) static let handshakeNewSessionTicket: [Byte] = valid {
+        static let handshakeNewSessionTicket: [Byte] = valid {
             try IETF.RFC.`8446`.Handshake.NewSessionTicket(ticketLifetime: 1, ticketAgeAdd: 1, ticketNonce: [Byte(1)], ticket: [Byte(1)])
         }
 
-        nonisolated(unsafe) static let handshakeServerHello: [Byte] = valid {
+        static let handshakeServerHello: [Byte] = valid {
             try IETF.RFC.`8446`.Handshake.ServerHello(
                 random: [Byte](repeating: Byte(1), count: 32),
                 cipherSuite: .aes128GcmSha256,
@@ -92,11 +92,11 @@
             )
         }
 
-        nonisolated(unsafe) static let keyScheduleHkdfLabel: [Byte] = valid { try IETF.RFC.`8446`.KeySchedule.HkdfLabel(length: 32, label: "derived", context: []) }
+        static let keyScheduleHkdfLabel: [Byte] = valid { try IETF.RFC.`8446`.KeySchedule.HkdfLabel(length: 32, label: "derived", context: []) }
 
-        nonisolated(unsafe) static let recordBytes: [Byte] = valid { try IETF.RFC.`8446`.Record(contentType: .handshake, fragment: [Byte(1)]) }
+        static let recordBytes: [Byte] = valid { try IETF.RFC.`8446`.Record(contentType: .handshake, fragment: [Byte(1)]) }
 
-        static func valid<Value: Binary.Serializable>(_ make: () throws -> Value) -> [Byte] {
+        static func valid<Value: Binary.Serializable, Failure: Swift.Error>(_ make: () throws(Failure) -> Value) -> [Byte] {
             do { return try make().bytes } catch { return [] }
         }
 
