@@ -79,3 +79,18 @@ extension IETF.RFC.`8446`.Record: Binary.Serializable {
         self.fragment = Array(bytes[Limits.headerSize..<Limits.headerSize + length])
     }
 }
+
+extension IETF.RFC.`8446`.Record {
+
+    public init(encryptedRecord: [Byte]) throws(Error) {
+        guard encryptedRecord.count <= Limits.maxCiphertextLength else {
+            throw Error.fragmentTooLarge(encryptedRecord.count)
+        }
+        self.init(
+            __unchecked: (),
+            contentType: .applicationData,
+            legacyVersion: .legacy,
+            fragment: encryptedRecord
+        )
+    }
+}
