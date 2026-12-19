@@ -1,5 +1,5 @@
 import IETF_RFC_2104
-
+import Testing
 @testable import IETF_RFC_8446
 
 extension IETF.RFC.`8446`.KeySchedule.Witness {
@@ -28,5 +28,17 @@ extension IETF.RFC.`8446`.KeySchedule.Witness {
                 return okm.prefix(length).map(Byte.init(bitPattern:))
             }
         )
+    }
+}
+
+private enum StoredWitness {
+    static let witness: IETF.RFC.`8446`.KeySchedule.Witness = .sha256
+}
+
+extension IETF.RFC.`8446`.KeySchedule.Witness {
+    @Suite struct Integration {
+        @Test func `a static let stores a witness`() {
+            #expect(StoredWitness.witness.hashLength == 32)
+        }
     }
 }
