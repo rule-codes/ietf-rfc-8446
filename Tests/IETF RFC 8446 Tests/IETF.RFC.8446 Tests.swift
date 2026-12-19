@@ -178,6 +178,25 @@ extension `IETF.RFC.8446.Alert Tests` {
             #expect(buffer[0] == Byte(bitPattern: 1))
             #expect(buffer[1] == Byte(bitPattern: 0))
         }
+
+        @Test
+        func `Parse alert from two bytes`() throws {
+            let alert = try IETF.RFC.`8446`.Alert(binary: [Byte(bitPattern: 2), Byte(bitPattern: 40)])
+            #expect(alert == .fatal(.handshakeFailure))
+        }
+
+        @Test
+        func `Parse alert errors`() {
+            #expect(throws: IETF.RFC.`8446`.Alert.Error.truncated) {
+                try IETF.RFC.`8446`.Alert(binary: [Byte(bitPattern: 2)])
+            }
+            #expect(throws: IETF.RFC.`8446`.Alert.Error.trailingData(1)) {
+                try IETF.RFC.`8446`.Alert(binary: [Byte(bitPattern: 2), Byte(bitPattern: 40), Byte(bitPattern: 0)])
+            }
+            #expect(throws: IETF.RFC.`8446`.Alert.Error.unknownLevel(9)) {
+                try IETF.RFC.`8446`.Alert(binary: [Byte(bitPattern: 9), Byte(bitPattern: 40)])
+            }
+        }
     }
 }
 

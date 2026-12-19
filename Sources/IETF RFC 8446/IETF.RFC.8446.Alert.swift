@@ -24,6 +24,27 @@ extension IETF.RFC.`8446`.Alert: Binary.Serializable {
         buffer.append(alert.level.byte)
         buffer.append(alert.alertDescription.byte)
     }
+
+    public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
+    where Bytes.Element == Byte {
+        var reader = IETF.RFC.`8446`.Wire.Reader(Array(bytes))
+        let level: UInt8
+        let description: UInt8
+        do throws(IETF.RFC.`8446`.Wire.Error) {
+            level = try reader.byte()
+            description = try reader.byte()
+        } catch {
+            throw .truncated
+        }
+        guard reader.isAtEnd else { throw .trailingData(reader.remaining) }
+        guard level == Level.warning.rawValue || level == Level.fatal.rawValue else {
+            throw .unknownLevel(level)
+        }
+        self.init(
+            level: Level(rawValue: level),
+            description: Description(rawValue: description)
+        )
+    }
 }
 
 extension IETF.RFC.`8446`.Alert {
