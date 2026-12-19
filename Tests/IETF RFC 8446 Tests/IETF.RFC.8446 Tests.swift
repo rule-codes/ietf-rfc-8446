@@ -250,3 +250,40 @@ extension `IETF.RFC.8446.Extension.Data Tests` {
         }
     }
 }
+
+enum `IETF.RFC.8446.Handshake.ServerHello.Downgrade Tests` {}
+
+extension `IETF.RFC.8446.Handshake.ServerHello.Downgrade Tests` {
+    @Suite struct Unit {
+        static func hello(ending tail: [UInt8]) throws -> IETF.RFC.`8446`.Handshake.ServerHello {
+            let random = [UInt8](repeating: 0x5A, count: 32 - tail.count) + tail
+            return try IETF.RFC.`8446`.Handshake.ServerHello(
+                random: random.map { Byte($0) },
+                cipherSuite: .aes128GcmSha256,
+                extensions: []
+            )
+        }
+
+        @Test
+        func `The marks are the bytes of RFC 8446 section 4.1.3`() {
+            typealias Downgrade = IETF.RFC.`8446`.Handshake.ServerHello.Downgrade
+            #expect(Downgrade.tls1_2.bytes.map(\.underlying) == [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x01])
+            #expect(Downgrade.tls1_1.bytes.map(\.underlying) == [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x00])
+        }
+
+        @Test
+        func `A server random that ends with a mark reads as that mark`() throws {
+            #expect(try Self.hello(ending: [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x01]).downgrade == .tls1_2)
+            #expect(try Self.hello(ending: [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x00]).downgrade == .tls1_1)
+        }
+    }
+
+    @Suite struct `Edge Case` {
+        @Test
+        func `A server random without a mark reads as none`() throws {
+            #expect(try Unit.hello(ending: []).downgrade == nil)
+            #expect(try Unit.hello(ending: [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x02]).downgrade == nil)
+            #expect(try Unit.hello(ending: [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, 0x01, 0x00]).downgrade == nil)
+        }
+    }
+}
