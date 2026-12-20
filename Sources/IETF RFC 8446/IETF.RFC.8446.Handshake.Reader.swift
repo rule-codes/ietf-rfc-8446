@@ -1,4 +1,5 @@
 public import Binary
+public import struct Cardinal.Cardinal
 
 extension IETF.RFC.`8446`.Handshake {
 
@@ -8,12 +9,12 @@ extension IETF.RFC.`8446`.Handshake {
 
         @usableFromInline var start: Int
 
-        public let maximumBodyLength: Int
+        public let maximumBodyLength: Cardinal
 
-        public init(maximumBodyLength: Int = 0xFF_FFFF) {
+        public init(maximumBodyLength: Cardinal = Cardinal(0xFF_FFFF as UInt)) {
             self.buffer = []
             self.start = 0
-            self.maximumBodyLength = min(max(maximumBodyLength, 0), 0xFF_FFFF)
+            self.maximumBodyLength = min(maximumBodyLength, Cardinal(0xFF_FFFF as UInt))
         }
     }
 }
@@ -40,7 +41,7 @@ extension IETF.RFC.`8446`.Handshake.Reader {
             (Int(buffer[start + 1].underlying) << 16)
             | (Int(buffer[start + 2].underlying) << 8)
             | Int(buffer[start + 3].underlying)
-        guard length <= maximumBodyLength else {
+        guard Cardinal(UInt(length)) <= maximumBodyLength else {
             throw .bodyTooLong(length)
         }
         guard pending >= 4 + length else { return nil }

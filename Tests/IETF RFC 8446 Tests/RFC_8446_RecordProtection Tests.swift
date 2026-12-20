@@ -1,4 +1,5 @@
 import Binary
+import Cardinal
 import Testing
 
 @testable import IETF_RFC_8446
@@ -54,7 +55,7 @@ extension `IETF.RFC.8446.Record.Protection Tests` {
                 type: .handshake
             )
             let length = inner.bytes.count + RFC8448.tagLength
-            let aad = try IETF.RFC.`8446`.Record.Protection.additionalData(length: length)
+            let aad = try IETF.RFC.`8446`.Record.Protection.additionalData(length: Cardinal(UInt(length)))
             #expect(aad == hex("17 03 03 02 a2"))
         }
 
@@ -66,7 +67,7 @@ extension `IETF.RFC.8446.Record.Protection Tests` {
             )
             #expect(
                 try IETF.RFC.`8446`.Record.Protection.additionalData(
-                    length: finished.bytes.count + RFC8448.tagLength
+                    length: Cardinal(UInt(finished.bytes.count + RFC8448.tagLength))
                 ) == hex("17 03 03 00 35")
             )
 
@@ -76,7 +77,7 @@ extension `IETF.RFC.8446.Record.Protection Tests` {
             )
             #expect(
                 try IETF.RFC.`8446`.Record.Protection.additionalData(
-                    length: ticket.bytes.count + RFC8448.tagLength
+                    length: Cardinal(UInt(ticket.bytes.count + RFC8448.tagLength))
                 ) == hex("17 03 03 00 de")
             )
         }
@@ -94,7 +95,7 @@ extension `IETF.RFC.8446.Record.Protection Tests` {
             let record = try IETF.RFC.`8446`.Record(encryptedRecord: sealed)
             #expect(record.contentType == .applicationData)
             #expect(record.legacyVersion == .tls1_2)
-            let aad = try IETF.RFC.`8446`.Record.Protection.additionalData(length: sealed.count)
+            let aad = try IETF.RFC.`8446`.Record.Protection.additionalData(length: Cardinal(UInt(sealed.count)))
             #expect(Array(record.bytes.prefix(5)) == aad)
             #expect(try IETF.RFC.`8446`.Record(binary: record.bytes) == record)
         }

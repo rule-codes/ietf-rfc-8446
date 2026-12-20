@@ -6,8 +6,6 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext {
 
         case tooLarge(_ size: Int)
 
-        case negativePadding(_ padding: Int)
-
         case missingContentType
 
         case emptyContent(_ type: IETF.RFC.`8446`.ContentType)
@@ -22,9 +20,6 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext.Error: CustomStringConvertible {
 
         case .tooLarge(let size):
             return "TLSInnerPlaintext too large: \(size) bytes (max 16385)"
-
-        case .negativePadding(let padding):
-            return "TLSInnerPlaintext padding negative: \(padding)"
 
         case .missingContentType:
             return "TLSInnerPlaintext has no non-zero content type"

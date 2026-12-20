@@ -44,6 +44,7 @@ let package = Package(
             branch: "main"
         ),
 
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2104", branch: "main"),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
     ],
@@ -54,6 +55,7 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "Binary", package: "binary"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Formatter", package: "formatter"),
             ]
@@ -62,7 +64,7 @@ let package = Package(
             name: "IETF RFC 8446 Standard Library Integration",
             dependencies: [
                 .target(name: "IETF RFC 8446"),
-                .product(name: "Byte", package: "byte"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Byte"])),
             ]
         ),
         .testTarget(
@@ -71,6 +73,7 @@ let package = Package(
                 .target(name: "IETF RFC 8446"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "Binary", package: "binary"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .testTarget(

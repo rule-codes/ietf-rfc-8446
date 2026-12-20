@@ -1,4 +1,5 @@
 public import Binary
+public import struct Cardinal.Cardinal
 
 extension IETF.RFC.`8446`.Record {
 
@@ -24,8 +25,9 @@ extension IETF.RFC.`8446`.Record.Protection {
         return nonce
     }
 
-    public static func additionalData(length: Int) throws(Error) -> [Byte] {
-        guard length >= 0, length <= IETF.RFC.`8446`.Record.Limits.maxCiphertextLength else {
+    public static func additionalData(length: Cardinal) throws(Error) -> [Byte] {
+        let length = Int(clamping: length)
+        guard length <= IETF.RFC.`8446`.Record.Limits.maxCiphertextLength else {
             throw Error.ciphertextTooLarge(length)
         }
         var bytes: [Byte] = []

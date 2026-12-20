@@ -1,4 +1,5 @@
 public import Binary
+public import struct Cardinal.Cardinal
 
 extension IETF.RFC.`8446`.Record {
 
@@ -8,20 +9,17 @@ extension IETF.RFC.`8446`.Record {
 
         public let type: IETF.RFC.`8446`.ContentType
 
-        public let padding: Int
+        public let padding: Cardinal
 
         public init(
             content: [Byte],
             type: IETF.RFC.`8446`.ContentType,
-            padding: Int = 0
+            padding: Cardinal = .zero
         ) throws(Error) {
-            guard padding >= 0 else {
-                throw Error.negativePadding(padding)
-            }
             guard content.count <= IETF.RFC.`8446`.Record.Limits.maxPlaintextLength else {
                 throw Error.contentTooLarge(content.count)
             }
-            let length = content.count + 1 + padding
+            let length = content.count + 1 + Int(clamping: padding)
             guard length <= IETF.RFC.`8446`.Record.Limits.maxInnerPlaintextLength else {
                 throw Error.tooLarge(length)
             }
@@ -37,7 +35,7 @@ extension IETF.RFC.`8446`.Record {
             __unchecked: Void,
             content: [Byte],
             type: IETF.RFC.`8446`.ContentType,
-            padding: Int
+            padding: Cardinal
         ) {
             self.content = content
             self.type = type
@@ -54,7 +52,7 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext: Binary.Serializable {
     ) where Buffer.Element == Byte {
         buffer.append(contentsOf: inner.content)
         buffer.append(inner.type.byte)
-        buffer.append(contentsOf: repeatElement(Byte(0), count: inner.padding))
+        buffer.append(contentsOf: repeatElement(Byte(0), count: Int(clamping: inner.padding)))
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
@@ -75,6 +73,6 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext: Binary.Serializable {
         if content.isEmpty, type == .handshake || type == .alert {
             throw Error.emptyContent(type)
         }
-        self.init(__unchecked: (), content: content, type: type, padding: bytes.count - end)
+        self.init(__unchecked: (), content: content, type: type, padding: Cardinal(UInt(bytes.count - end)))
     }
 }
