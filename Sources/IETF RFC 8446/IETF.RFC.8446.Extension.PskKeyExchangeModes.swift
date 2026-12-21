@@ -29,7 +29,7 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
 
-        let modeBytes = value.keModes.map(\.byte)
+        let modeBytes = value.keModes.map { $0.byte }
         IETF.RFC.`8446`.Wire.appendVector8(modeBytes, into: &buffer)
     }
 

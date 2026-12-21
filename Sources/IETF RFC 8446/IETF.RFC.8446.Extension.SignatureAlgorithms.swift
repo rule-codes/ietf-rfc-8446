@@ -29,7 +29,7 @@ extension IETF.RFC.`8446`.Extension.SignatureAlgorithms: Binary.Serializable {
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
         IETF.RFC.`8446`.Wire.appendUInt16List(
-            value.supportedSignatureAlgorithms.map(\.rawValue),
+            value.supportedSignatureAlgorithms.map { $0.rawValue },
             into: &buffer
         )
     }
