@@ -79,7 +79,7 @@ extension IETF.RFC.`8446`.Handshake.ClientHello: Binary.Serializable {
         hello.legacyVersion.serialize(into: &buffer)
         buffer.append(contentsOf: hello.random)
         IETF.RFC.`8446`.Wire.appendVector8(hello.legacySessionID, into: &buffer)
-        IETF.RFC.`8446`.Wire.appendUInt16List(hello.cipherSuites.map { $0.rawValue }, into: &buffer)
+        IETF.RFC.`8446`.Wire.appendUInt16List(hello.cipherSuites, into: &buffer)
         IETF.RFC.`8446`.Wire.appendVector8(hello.legacyCompressionMethods, into: &buffer)
         IETF.RFC.`8446`.Wire.appendExtensions(hello.extensions, into: &buffer)
     }

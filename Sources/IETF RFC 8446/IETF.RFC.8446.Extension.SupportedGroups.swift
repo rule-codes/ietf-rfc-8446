@@ -28,7 +28,7 @@ extension IETF.RFC.`8446`.Extension.SupportedGroups: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        IETF.RFC.`8446`.Wire.appendUInt16List(value.namedGroupList.map { $0.rawValue }, into: &buffer)
+        IETF.RFC.`8446`.Wire.appendUInt16List(value.namedGroupList, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
