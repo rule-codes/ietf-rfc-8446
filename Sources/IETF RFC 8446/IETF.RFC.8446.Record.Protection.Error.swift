@@ -10,13 +10,20 @@ extension IETF.RFC.`8446`.Record.Protection {
 
 extension IETF.RFC.`8446`.Record.Protection.Error: CustomStringConvertible {
     public var description: String {
+        var text = String()
+        text.reserveCapacity(96)
         switch self {
         case .writeIVTooShort(let count):
-            return "TLS write IV too short: \(count) bytes (min 8)"
+            text += "TLS write IV too short: "
+            text += String(count)
+            text += " bytes (min 8)"
 
         case .ciphertextTooLarge(let size):
-            return "TLS encrypted record length invalid: \(size) bytes (max 16640)"
+            text += "TLS encrypted record length invalid: "
+            text += String(size)
+            text += " bytes (max 16640)"
         }
+        return text
     }
 }
 
