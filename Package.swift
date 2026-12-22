@@ -27,10 +27,6 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(
-            url: "https://github.com/rule-codes/standard-library-extensions",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main",
             traits: ["Serializer"]
@@ -53,7 +49,6 @@ let package = Package(
             name: "IETF RFC 8446",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ASCII", package: "ascii"),
