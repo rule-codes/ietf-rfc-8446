@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.OidFilters {
 
-    @frozen public struct Filter: Sendable, Hashable {
+    @frozen public struct Filter: Hashable {
 
         public let certificateExtensionOID: [Byte]
 

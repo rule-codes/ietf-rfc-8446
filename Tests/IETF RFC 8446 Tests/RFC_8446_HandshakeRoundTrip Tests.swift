@@ -95,6 +95,8 @@ extension `IETF.RFC.8446.Handshake Tests` {
                 extensions: try Self.sampleExtensions()
             )
             #expect(try IETF.RFC.`8446`.Handshake.CertificateRequest(binary: request.bytes) == request)
+            #expect(request.message.type == .certificateRequest)
+            #expect(request.message.body == request.bytes)
         }
 
         @Test
@@ -129,6 +131,8 @@ extension `IETF.RFC.8446.Handshake Tests` {
             for request in [IETF.RFC.`8446`.Handshake.KeyUpdate.Request.updateNotRequested, .updateRequested] {
                 let update = IETF.RFC.`8446`.Handshake.KeyUpdate(requestUpdate: request)
                 #expect(try IETF.RFC.`8446`.Handshake.KeyUpdate(binary: update.bytes) == update)
+                #expect(update.message.type == .keyUpdate)
+                #expect(update.message.body == update.bytes)
             }
         }
 
@@ -136,6 +140,8 @@ extension `IETF.RFC.8446.Handshake Tests` {
         func `EndOfEarlyData round-trips`() throws {
             let eoed = IETF.RFC.`8446`.Handshake.EndOfEarlyData()
             #expect(try IETF.RFC.`8446`.Handshake.EndOfEarlyData(binary: eoed.bytes) == eoed)
+            #expect(eoed.message.type == .endOfEarlyData)
+            #expect(eoed.message.body == eoed.bytes)
             #expect(eoed.bytes == [])
         }
     }

@@ -1,7 +1,7 @@
 public import Binary
 
 extension IETF.RFC.`8446`.Handshake.ServerHello {
-    @frozen public enum Downgrade: Sendable, Hashable, CaseIterable {
+    @frozen public enum Downgrade: Hashable, CaseIterable {
         case tls1_2
         case tls1_1
     }

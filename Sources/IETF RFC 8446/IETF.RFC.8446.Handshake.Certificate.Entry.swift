@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake.Certificate {
 
-    @frozen public struct Entry: Sendable, Hashable {
+    @frozen public struct Entry: Hashable {
 
         public let certificateData: [Byte]
 

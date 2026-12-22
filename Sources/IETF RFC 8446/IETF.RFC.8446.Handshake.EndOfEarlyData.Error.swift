@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Handshake.EndOfEarlyData {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case trailingData(_ remaining: Int)
     }
@@ -14,3 +14,5 @@ extension IETF.RFC.`8446`.Handshake.EndOfEarlyData.Error: CustomStringConvertibl
         }
     }
 }
+
+extension IETF.RFC.`8446`.Handshake.EndOfEarlyData.Error: Swift.Hashable {}

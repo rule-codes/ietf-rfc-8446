@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    @frozen public struct Finished: Sendable, Hashable {
+    @frozen public struct Finished: Hashable {
 
         public let verifyData: [Byte]
 

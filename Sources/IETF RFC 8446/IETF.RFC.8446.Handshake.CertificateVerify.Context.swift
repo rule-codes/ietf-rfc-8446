@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake.CertificateVerify {
 
-    @frozen public enum Context: Sendable, Hashable {
+    @frozen public enum Context: Hashable {
 
         case server
 

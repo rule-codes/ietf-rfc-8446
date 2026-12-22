@@ -86,12 +86,16 @@ extension `IETF.RFC.8446.Extension Tests` {
                 )
             )
             #expect(try IETF.RFC.`8446`.Extension.KeyShare.ServerHello(binary: value.bytes) == value)
+            #expect(value.extensionData.type == .keyShare)
+            #expect(value.extensionData.data == value.bytes)
         }
 
         @Test
         func `KeyShare HelloRetryRequest round-trips`() throws {
             let value = IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest(selectedGroup: .secp384r1)
             #expect(try IETF.RFC.`8446`.Extension.KeyShare.HelloRetryRequest(binary: value.bytes) == value)
+            #expect(value.extensionData.type == .keyShare)
+            #expect(value.extensionData.data == value.bytes)
         }
 
         @Test
@@ -107,6 +111,8 @@ extension `IETF.RFC.8446.Extension Tests` {
         func `SupportedVersions ServerHello round-trips`() throws {
             let value = IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello(selectedVersion: .tls1_3)
             #expect(try IETF.RFC.`8446`.Extension.SupportedVersions.ServerHello(binary: value.bytes) == value)
+            #expect(value.extensionData.type == .supportedVersions)
+            #expect(value.extensionData.data == value.bytes)
         }
 
         @Test
@@ -135,12 +141,16 @@ extension `IETF.RFC.8446.Extension Tests` {
         func `PreSharedKey ServerHello round-trips`() throws {
             let value = IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello(selectedIdentity: 0)
             #expect(try IETF.RFC.`8446`.Extension.PreSharedKey.ServerHello(binary: value.bytes) == value)
+            #expect(value.extensionData.type == .preSharedKey)
+            #expect(value.extensionData.data == value.bytes)
         }
 
         @Test
         func `EarlyData Indication round-trips`() throws {
             let value = IETF.RFC.`8446`.Extension.EarlyData.Indication()
             #expect(try IETF.RFC.`8446`.Extension.EarlyData.Indication(binary: value.bytes) == value)
+            #expect(value.extensionData.type == .earlyData)
+            #expect(value.extensionData.data == value.bytes)
             #expect(value.bytes == [])
         }
 
@@ -177,6 +187,8 @@ extension `IETF.RFC.8446.Extension Tests` {
         func `PostHandshakeAuth round-trips`() throws {
             let value = IETF.RFC.`8446`.Extension.PostHandshakeAuth()
             #expect(try IETF.RFC.`8446`.Extension.PostHandshakeAuth(binary: value.bytes) == value)
+            #expect(value.extensionData.type == .postHandshakeAuth)
+            #expect(value.extensionData.data == value.bytes)
             #expect(value.bytes == [])
         }
     }

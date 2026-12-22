@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.PreSharedKey {
 
-    @frozen public struct OfferedPsks: Sendable, Hashable {
+    @frozen public struct OfferedPsks: Hashable {
 
         public let identities: [Identity]
 

@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension.Padding {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case invalidPaddingLength(_ count: Int)
 
@@ -19,3 +19,5 @@ extension IETF.RFC.`8446`.Extension.Padding.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Extension.Padding.Error: Swift.Hashable {}

@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Handshake.CertificateVerify {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case truncated
 
@@ -24,3 +24,5 @@ extension IETF.RFC.`8446`.Handshake.CertificateVerify.Error: CustomStringConvert
         }
     }
 }
+
+extension IETF.RFC.`8446`.Handshake.CertificateVerify.Error: Swift.Hashable {}

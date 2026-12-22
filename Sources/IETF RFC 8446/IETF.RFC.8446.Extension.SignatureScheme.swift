@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct SignatureScheme: RawRepresentable, Sendable, Hashable {
+    @frozen public struct SignatureScheme: RawRepresentable, Hashable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

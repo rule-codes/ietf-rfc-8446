@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Handshake.Finished {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case verifyDataTooLong(_ count: Int)
     }
@@ -14,3 +14,5 @@ extension IETF.RFC.`8446`.Handshake.Finished.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Handshake.Finished.Error: Swift.Hashable {}

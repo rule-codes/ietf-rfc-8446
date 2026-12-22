@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    @frozen public struct Message: Sendable, Hashable {
+    @frozen public struct Message: Hashable {
 
         public let type: MessageType
 

@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    @frozen public struct ServerHello: Sendable, Hashable {
+    @frozen public struct ServerHello: Hashable {
 
         public let legacyVersion: IETF.RFC.`8446`.ProtocolVersion
 

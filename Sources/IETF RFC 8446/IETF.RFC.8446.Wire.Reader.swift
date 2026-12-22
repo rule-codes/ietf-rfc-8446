@@ -62,12 +62,6 @@ extension IETF.RFC.`8446`.Wire.Reader {
         return Array(slice)
     }
 
-    mutating func rest() -> [Byte] {
-        let slice = bytes[index..<end]
-        index = end
-        return Array(slice)
-    }
-
     mutating func vector8() throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
         let count = Int(try byte())
         return try take(count)

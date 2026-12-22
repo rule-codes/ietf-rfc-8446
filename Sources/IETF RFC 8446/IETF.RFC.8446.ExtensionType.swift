@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446` {
 
-    @frozen public struct ExtensionType: RawRepresentable, Sendable, Hashable {
+    @frozen public struct ExtensionType: RawRepresentable, Hashable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

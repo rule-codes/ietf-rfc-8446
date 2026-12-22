@@ -305,5 +305,63 @@ extension `IETF.RFC.8446.KeySchedule Tests` {
             )
             #expect(resumption == RFC8448.resumptionMasterSecret)
         }
+
+        @Test
+        func `resumption PSK, its early secret and its binder key`() throws {
+            let psk = try IETF.RFC.`8446`.KeySchedule.resumptionPSK(
+                witness,
+                resumptionMasterSecret: RFC8448.resumptionMasterSecret,
+                ticketNonce: [Byte(0), Byte(0)]
+            )
+            #expect(psk == RFC8448.resumptionPSK)
+
+            let early = IETF.RFC.`8446`.KeySchedule.earlySecret(witness, psk: psk)
+            #expect(early == RFC8448.resumedEarlySecret)
+
+            #expect(
+                try IETF.RFC.`8446`.KeySchedule.binderKey(witness, earlySecret: early, binder: .resumption)
+                    == RFC8448.resumptionBinderKey
+            )
+            #expect(
+                try IETF.RFC.`8446`.KeySchedule.binderKey(witness, earlySecret: early, binder: .external)
+                    == hex("ce30064fe130ccc35799d808397cadddc95f09730c23b65ff659bb16202f51aa")
+            )
+        }
+
+        @Test
+        func `early secrets hash the ClientHello they are given`() throws {
+            let clientHello = [Byte(1), Byte(2), Byte(3)]
+            #expect(
+                try IETF.RFC.`8446`.KeySchedule.clientEarlyTrafficSecret(
+                    witness,
+                    earlySecret: RFC8448.resumedEarlySecret,
+                    clientHello: clientHello
+                ) == hex("8339b1415890a7d3cc91aca99e72c483d883c448d7ca0faa9b8bd6c583287ad8")
+            )
+            #expect(
+                try IETF.RFC.`8446`.KeySchedule.earlyExporterMasterSecret(
+                    witness,
+                    earlySecret: RFC8448.resumedEarlySecret,
+                    clientHello: clientHello
+                ) == hex("6912785507fed66485de0e7e7b865d834398e3461afa4361781bc68faff9eb7e")
+            )
+        }
+
+        @Test
+        func `a key update derives the next application traffic secret`() throws {
+            #expect(
+                try IETF.RFC.`8446`.KeySchedule.nextApplicationTrafficSecret(witness, secret: RFC8448.clientApplicationTraffic)
+                    == hex("fcdfcc72725aaee48bf64e4fd8b749cdbdbab39d90da0b26e2245ca6ea167207")
+            )
+        }
+
+        @Test
+        func `a transcript of messages holds the bytes appended one by one`() throws {
+            let clientHello = try IETF.RFC.`8446`.Handshake.Message(binary: RFC8448.clientHello)
+            var transcript = IETF.RFC.`8446`.KeySchedule.Transcript()
+            transcript.append(clientHello)
+            transcript.append(RFC8448.serverHello)
+            #expect(transcript == IETF.RFC.`8446`.KeySchedule.Transcript(messages: RFC8448.clientHello + RFC8448.serverHello))
+        }
     }
 }

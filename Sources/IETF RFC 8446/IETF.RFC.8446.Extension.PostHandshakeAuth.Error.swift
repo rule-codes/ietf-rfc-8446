@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension.PostHandshakeAuth {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case trailingData(_ remaining: Int)
     }
@@ -14,3 +14,5 @@ extension IETF.RFC.`8446`.Extension.PostHandshakeAuth.Error: CustomStringConvert
         }
     }
 }
+
+extension IETF.RFC.`8446`.Extension.PostHandshakeAuth.Error: Swift.Hashable {}

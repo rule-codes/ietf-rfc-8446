@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.KeySchedule {
 
-    @frozen public enum Binder: Sendable, Hashable {
+    @frozen public enum Binder: Hashable {
         case external
 
         case resumption

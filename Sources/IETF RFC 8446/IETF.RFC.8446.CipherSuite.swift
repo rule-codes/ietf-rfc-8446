@@ -3,7 +3,7 @@ import Formatter
 
 extension IETF.RFC.`8446` {
 
-    @frozen public struct CipherSuite: RawRepresentable, Sendable, Hashable {
+    @frozen public struct CipherSuite: RawRepresentable, Hashable {
         public let rawValue: UInt16
 
         public init(rawValue: UInt16) {

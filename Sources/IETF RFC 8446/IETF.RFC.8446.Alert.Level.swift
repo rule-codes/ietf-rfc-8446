@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Alert {
 
-    @frozen public struct Level: RawRepresentable, Sendable, Hashable {
+    @frozen public struct Level: RawRepresentable, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

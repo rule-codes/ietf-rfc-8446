@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446` {
 
-    @frozen public struct Alert: Sendable, Hashable {
+    @frozen public struct Alert: Hashable {
 
         public let level: Level
 
@@ -58,6 +58,6 @@ extension IETF.RFC.`8446`.Alert {
     }
 
     public static var closeNotify: Self {
-        Self(level: .warning, description: .closeNotify)
+        .warning(.closeNotify)
     }
 }

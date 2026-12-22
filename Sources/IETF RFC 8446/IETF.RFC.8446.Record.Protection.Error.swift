@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Record.Protection {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case writeIVTooShort(_ count: Int)
 
@@ -19,3 +19,5 @@ extension IETF.RFC.`8446`.Record.Protection.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Record.Protection.Error: Swift.Hashable {}

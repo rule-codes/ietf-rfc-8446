@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    @frozen public struct EndOfEarlyData: Sendable, Hashable {
+    @frozen public struct EndOfEarlyData: Hashable {
 
         public init() {}
     }

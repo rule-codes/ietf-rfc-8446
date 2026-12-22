@@ -3,7 +3,7 @@ public import struct Cardinal.Cardinal
 
 extension IETF.RFC.`8446`.Record {
 
-    @frozen public struct InnerPlaintext: Sendable, Hashable {
+    @frozen public struct InnerPlaintext: Hashable {
 
         public let content: [Byte]
 

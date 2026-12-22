@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Handshake {
 
-    @frozen public struct ClientHello: Sendable, Hashable {
+    @frozen public struct ClientHello: Hashable {
 
         public let legacyVersion: IETF.RFC.`8446`.ProtocolVersion
 
@@ -40,23 +40,6 @@ extension IETF.RFC.`8446`.Handshake {
             guard blockLength <= 0xFFFF else {
                 throw Error.extensionsTooLong(blockLength)
             }
-            self.legacyVersion = legacyVersion
-            self.random = random
-            self.legacySessionID = legacySessionID
-            self.cipherSuites = cipherSuites
-            self.legacyCompressionMethods = legacyCompressionMethods
-            self.extensions = extensions
-        }
-
-        init(
-            __unchecked: Void,
-            legacyVersion: IETF.RFC.`8446`.ProtocolVersion,
-            random: [Byte],
-            legacySessionID: [Byte],
-            cipherSuites: [IETF.RFC.`8446`.CipherSuite],
-            legacyCompressionMethods: [Byte],
-            extensions: [IETF.RFC.`8446`.Extension.Data]
-        ) {
             self.legacyVersion = legacyVersion
             self.random = random
             self.legacySessionID = legacySessionID

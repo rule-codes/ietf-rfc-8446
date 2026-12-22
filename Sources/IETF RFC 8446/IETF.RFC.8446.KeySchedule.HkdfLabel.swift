@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.KeySchedule {
 
-    @frozen public struct HkdfLabel: Sendable, Hashable {
+    @frozen public struct HkdfLabel: Hashable {
 
         public let length: UInt16
 

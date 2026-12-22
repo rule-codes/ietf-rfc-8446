@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension.EarlyData {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case truncated
 
@@ -19,3 +19,5 @@ extension IETF.RFC.`8446`.Extension.EarlyData.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Extension.EarlyData.Error: Swift.Hashable {}

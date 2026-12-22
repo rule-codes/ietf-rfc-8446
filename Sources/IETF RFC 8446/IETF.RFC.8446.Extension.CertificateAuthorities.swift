@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct CertificateAuthorities: Sendable, Hashable {
+    @frozen public struct CertificateAuthorities: Hashable {
 
         public let authorities: [[Byte]]
 

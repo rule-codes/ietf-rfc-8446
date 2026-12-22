@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct PskKeyExchangeModes: Sendable, Hashable {
+    @frozen public struct PskKeyExchangeModes: Hashable {
 
         public let keModes: [PskKeyExchangeMode]
 

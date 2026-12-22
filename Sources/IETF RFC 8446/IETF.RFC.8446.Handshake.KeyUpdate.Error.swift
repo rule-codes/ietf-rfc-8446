@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Handshake.KeyUpdate {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case truncated
 
@@ -19,3 +19,5 @@ extension IETF.RFC.`8446`.Handshake.KeyUpdate.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Handshake.KeyUpdate.Error: Swift.Hashable {}

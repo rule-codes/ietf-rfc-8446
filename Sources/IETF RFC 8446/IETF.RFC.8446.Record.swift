@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446` {
 
-    @frozen public struct Record: Sendable, Hashable {
+    @frozen public struct Record: Hashable {
 
         public let contentType: ContentType
 

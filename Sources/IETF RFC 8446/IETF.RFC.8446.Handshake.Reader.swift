@@ -3,7 +3,7 @@ public import struct Cardinal.Cardinal
 
 extension IETF.RFC.`8446`.Handshake {
 
-    @frozen public struct Reader: Sendable {
+    @frozen public struct Reader {
 
         @usableFromInline var buffer: [Byte]
 
@@ -57,3 +57,6 @@ extension IETF.RFC.`8446`.Handshake.Reader {
         )
     }
 }
+
+extension IETF.RFC.`8446`.Handshake.Reader: Swift.Equatable {}
+extension IETF.RFC.`8446`.Handshake.Reader: Swift.Hashable {}

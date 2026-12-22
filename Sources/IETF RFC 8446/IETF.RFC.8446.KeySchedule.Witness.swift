@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.KeySchedule {
 
-    @frozen public struct Witness: Sendable {
+    @frozen public struct Witness {
 
         public let hashLength: UInt16
 

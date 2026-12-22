@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct SignatureAlgorithms: Sendable, Hashable {
+    @frozen public struct SignatureAlgorithms: Hashable {
 
         public let supportedSignatureAlgorithms: [SignatureScheme]
 

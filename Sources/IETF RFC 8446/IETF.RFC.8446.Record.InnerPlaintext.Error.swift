@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Record.InnerPlaintext {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case contentTooLarge(_ size: Int)
 
@@ -29,3 +29,5 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.Record.InnerPlaintext.Error: Swift.Hashable {}

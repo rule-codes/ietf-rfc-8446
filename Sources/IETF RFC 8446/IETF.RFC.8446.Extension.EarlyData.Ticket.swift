@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.EarlyData {
 
-    @frozen public struct Ticket: Sendable, Hashable {
+    @frozen public struct Ticket: Hashable {
 
         public let maxEarlyDataSize: UInt32
 

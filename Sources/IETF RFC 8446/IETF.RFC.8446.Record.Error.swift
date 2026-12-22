@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Record {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case fragmentTooLarge(_ size: Int)
 
@@ -28,3 +28,5 @@ extension IETF.RFC.`8446`.Record.Error: CustomStringConvertible {
         return text
     }
 }
+
+extension IETF.RFC.`8446`.Record.Error: Swift.Hashable {}

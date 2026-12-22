@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case truncated
 
@@ -25,3 +25,5 @@ extension IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert.Error: CustomStringC
         }
     }
 }
+
+extension IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert.Error: Swift.Hashable {}

@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct SupportedGroups: Sendable, Hashable {
+    @frozen public struct SupportedGroups: Hashable {
 
         public let namedGroupList: [NamedGroup]
 

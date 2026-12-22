@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension.KeyShare {
 
-    @frozen public struct Entry: Sendable, Hashable {
+    @frozen public struct Entry: Hashable {
 
         public let group: IETF.RFC.`8446`.Extension.NamedGroup
 

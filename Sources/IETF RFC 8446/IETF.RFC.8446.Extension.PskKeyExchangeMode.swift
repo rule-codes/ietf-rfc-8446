@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct PskKeyExchangeMode: RawRepresentable, Sendable, Hashable {
+    @frozen public struct PskKeyExchangeMode: RawRepresentable, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

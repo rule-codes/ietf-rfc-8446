@@ -39,18 +39,6 @@ extension IETF.RFC.`8446`.Wire {
         buffer.append(contentsOf: bytes)
     }
 
-    static func appendUInt16List<Buffer: RangeReplaceableCollection>(
-        _ values: [UInt16],
-        into buffer: inout Buffer
-    ) where Buffer.Element == Byte {
-        var block: [Byte] = []
-        block.reserveCapacity(values.count * 2)
-        for value in values {
-            value.bytes(into: &block, endianness: .big)
-        }
-        appendVector16(block, into: &buffer)
-    }
-
     static func appendUInt16List<Element: Binary.Serializable, Buffer: RangeReplaceableCollection>(
         _ elements: [Element],
         into buffer: inout Buffer

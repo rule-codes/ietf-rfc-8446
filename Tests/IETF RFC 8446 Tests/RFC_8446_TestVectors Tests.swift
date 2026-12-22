@@ -237,6 +237,27 @@ extension RFC8448 {
         """
     )
 
+    static let resumptionPSK = hex(
+        """
+        4e cd 0e b6 ec 3b 4d 87 f5 d6 02 8f 92 2c a4 c5 85 1a 27 7f d4 13 11
+        c9 e6 2d 2c 94 92 e1 c4 f3
+        """
+    )
+
+    static let resumedEarlySecret = hex(
+        """
+        9b 21 88 e9 b2 fc 6d 64 d7 1d c3 29 90 0e 20 bb 41 91 50 00 f6 78 aa
+        83 9c bb 79 7c b7 d8 33 2c
+        """
+    )
+
+    static let resumptionBinderKey = hex(
+        """
+        69 fe 13 1a 3b ba d5 d6 3c 64 ee bc c3 0e 39 5b 9d 81 07 72 6a 13 d0
+        74 e3 89 db c8 a4 e4 72 56
+        """
+    )
+
     static let emptyHash = hex(
         """
         e3 b0 c4 42 98 fc 1c 14 9a fb f4 c8 99 6f b9 24 27 ae 41 e4 64 9b 93

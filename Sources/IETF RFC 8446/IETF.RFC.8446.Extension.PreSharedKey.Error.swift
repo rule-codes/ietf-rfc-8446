@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension.PreSharedKey {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case truncated
 
@@ -44,3 +44,5 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.Error: CustomStringConvertible 
         }
     }
 }
+
+extension IETF.RFC.`8446`.Extension.PreSharedKey.Error: Swift.Hashable {}

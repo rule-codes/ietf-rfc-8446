@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case truncated
 
@@ -29,3 +29,5 @@ extension IETF.RFC.`8446`.KeySchedule.HkdfLabel.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8446`.KeySchedule.HkdfLabel.Error: Swift.Hashable {}

@@ -2,7 +2,7 @@ public import Binary
 
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public struct Padding: Sendable, Hashable {
+    @frozen public struct Padding: Hashable {
 
         public let padding: [Byte]
 
