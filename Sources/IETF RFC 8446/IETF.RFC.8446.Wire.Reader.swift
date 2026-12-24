@@ -39,11 +39,11 @@ extension IETF.RFC.`8446`.Wire.Reader {
         return (UInt16(hi) << 8) | UInt16(lo)
     }
 
-    public mutating func uint24() throws(IETF.RFC.`8446`.Wire.Error) -> Int {
+    public mutating func uint24() throws(IETF.RFC.`8446`.Wire.Error) -> UInt32 {
         let a = try byte()
         let b = try byte()
         let c = try byte()
-        return (Int(a) << 16) | (Int(b) << 8) | Int(c)
+        return (UInt32(a) << 16) | (UInt32(b) << 8) | UInt32(c)
     }
 
     mutating func uint32() throws(IETF.RFC.`8446`.Wire.Error) -> UInt32 {
@@ -73,7 +73,7 @@ extension IETF.RFC.`8446`.Wire.Reader {
     }
 
     mutating func vector24() throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
-        let count = try uint24()
+        let count = Int(try uint24())
         return try take(count)
     }
 
@@ -93,7 +93,7 @@ extension IETF.RFC.`8446`.Wire.Reader {
     }
 
     mutating func block24() throws(IETF.RFC.`8446`.Wire.Error) -> Self {
-        try block(try uint24())
+        try block(Int(try uint24()))
     }
 
     mutating func uint16List<Value>(

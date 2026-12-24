@@ -3,7 +3,7 @@ public import Binary
 extension IETF.RFC.`8446`.Wire {
 
     public static func appendUInt24<Buffer: RangeReplaceableCollection>(
-        _ value: Int,
+        _ value: UInt32,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
         buffer.append(Byte(UInt8((value >> 16) & 0xFF)))
@@ -35,7 +35,7 @@ extension IETF.RFC.`8446`.Wire {
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        appendUInt24(bytes.count, into: &buffer)
+        appendUInt24(UInt32(bytes.count), into: &buffer)
         buffer.append(contentsOf: bytes)
     }
 

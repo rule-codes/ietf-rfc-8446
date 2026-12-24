@@ -52,7 +52,7 @@ extension IETF.RFC.`8446`.Handshake.Message: Binary.Serializable {
         let length: Int
         do throws(IETF.RFC.`8446`.Wire.Error) {
             rawType = try reader.byte()
-            length = try reader.uint24()
+            length = Int(try reader.uint24())
         } catch {
             throw .truncated
         }
