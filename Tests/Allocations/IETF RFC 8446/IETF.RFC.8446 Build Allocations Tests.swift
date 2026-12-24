@@ -53,8 +53,38 @@
 
         @Test
         func `a label from text is the one array it keeps`() {
-            Self.record("IETF.RFC.`8446`.KeySchedule.HkdfLabel.init(length:label:context:)", expected: 1) {
+            Self.record("IETF.RFC.`8446`.KeySchedule.HkdfLabel.init(length: UInt16, label: some StringProtocol, context: [Byte])", expected: 1) {
                 do { Benchmark.consume(try IETF.RFC.`8446`.KeySchedule.HkdfLabel(length: 32, label: "derived", context: [])) } catch {}
+            }
+        }
+
+        @Test
+        func `an extension's data and a handshake message serialize into a buffer with room without allocating`() throws {
+            let data = try IETF.RFC.`8446`.Extension.Data(type: .init(rawValue: 1), data: [Byte(1)])
+            let message = try IETF.RFC.`8446`.Handshake.Message(type: .clientHello, body: [Byte(1)])
+            var buffer: [Byte] = []
+            buffer.reserveCapacity(64)
+            Self.record("IETF.RFC.`8446`.Extension.Data.serialize(_:into:)", expected: 0) {
+                IETF.RFC.`8446`.Extension.Data.serialize(data, into: &buffer)
+                Benchmark.consume(buffer.count)
+            }
+            buffer.removeAll(keepingCapacity: true)
+            Self.record("IETF.RFC.`8446`.Handshake.Message.serialize(_:into:)", expected: 0) {
+                IETF.RFC.`8446`.Handshake.Message.serialize(message, into: &buffer)
+                Benchmark.consume(buffer.count)
+            }
+        }
+
+        @Test
+        func `a transcript with room takes a message without allocating`() throws {
+            let message = try IETF.RFC.`8446`.Handshake.Message(type: .clientHello, body: [Byte(1)])
+            var messages: [Byte] = []
+            messages.reserveCapacity(64)
+            var transcript = IETF.RFC.`8446`.KeySchedule.Transcript(messages: messages)
+            messages = []
+            Self.record("IETF.RFC.`8446`.KeySchedule.Transcript.append(_: IETF.RFC.`8446`.Handshake.Message)", expected: 0) {
+                transcript.append(message)
+                Benchmark.consume(transcript.messages.count)
             }
         }
     }

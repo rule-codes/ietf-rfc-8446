@@ -22,7 +22,7 @@ extension IETF.RFC.`8446`.KeySchedule.Transcript {
     }
 
     public mutating func append(_ message: IETF.RFC.`8446`.Handshake.Message) {
-        messages.append(contentsOf: message.bytes)
+        IETF.RFC.`8446`.Handshake.Message.serialize(message, into: &messages)
     }
 
     public func hash(using witness: IETF.RFC.`8446`.KeySchedule.Witness) -> [Byte] {
