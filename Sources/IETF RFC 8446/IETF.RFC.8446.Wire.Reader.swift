@@ -1,8 +1,8 @@
-internal import Binary
+public import Binary
 
 extension IETF.RFC.`8446`.Wire {
 
-    struct Reader {
+    public struct Reader {
 
         private let bytes: [Byte]
 
@@ -10,7 +10,7 @@ extension IETF.RFC.`8446`.Wire {
 
         private let end: Int
 
-        init(_ bytes: [Byte]) {
+        public init(_ bytes: [Byte]) {
             self.init(bytes, from: 0, to: bytes.count)
         }
 
@@ -39,7 +39,7 @@ extension IETF.RFC.`8446`.Wire.Reader {
         return (UInt16(hi) << 8) | UInt16(lo)
     }
 
-    mutating func uint24() throws(IETF.RFC.`8446`.Wire.Error) -> Int {
+    public mutating func uint24() throws(IETF.RFC.`8446`.Wire.Error) -> Int {
         let a = try byte()
         let b = try byte()
         let c = try byte()

@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Wire {
 
-    enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Sendable, Equatable {
 
         case truncated
 
