@@ -1,8 +1,8 @@
-internal import Binary
+public import Binary
 
 extension IETF.RFC.`8446`.Wire {
 
-    static func appendUInt24<Buffer: RangeReplaceableCollection>(
+    public static func appendUInt24<Buffer: RangeReplaceableCollection>(
         _ value: Int,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
