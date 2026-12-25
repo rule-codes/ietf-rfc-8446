@@ -12,7 +12,7 @@ extension IETF.RFC.`8446`.Extension {
                     throw Error.invalidAuthorityLength(authority.count)
                 }
             }
-            let blockLength = authorities.reduce(0) { $0 + 2 + $1.count }
+            let blockLength = Self.blockLength(authorities)
             guard blockLength <= 0xFFFD else {
                 throw Error.authoritiesTooLong(blockLength)
             }
@@ -26,6 +26,12 @@ extension IETF.RFC.`8446`.Extension {
 }
 
 extension IETF.RFC.`8446`.Extension.CertificateAuthorities {
+    static func blockLength(_ authorities: [[Byte]]) -> Int {
+        authorities.reduce(0) { $0 + 2 + $1.count }
+    }
+}
+
+extension IETF.RFC.`8446`.Extension.CertificateAuthorities {
     public static let extensionType: IETF.RFC.`8446`.ExtensionType = .certificateAuthorities
 }
 
@@ -34,11 +40,10 @@ extension IETF.RFC.`8446`.Extension.CertificateAuthorities: Binary.Serializable 
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+        UInt16(blockLength(value.authorities)).bytes(into: &buffer, endianness: .big)
         for authority in value.authorities {
-            IETF.RFC.`8446`.Wire.appendVector16(authority, into: &block)
+            IETF.RFC.`8446`.Wire.appendVector16(authority, into: &buffer)
         }
-        IETF.RFC.`8446`.Wire.appendVector16(block, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)

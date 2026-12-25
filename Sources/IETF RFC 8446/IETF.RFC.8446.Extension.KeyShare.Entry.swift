@@ -37,6 +37,8 @@ extension IETF.RFC.`8446`.Extension.KeyShare.Entry: Binary.Serializable {
 }
 
 extension IETF.RFC.`8446`.Extension.KeyShare.Entry {
+    var encodedLength: Int { 4 + keyExchange.count }
+
     init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
         let group = try reader.uint16()
         let keyExchange = try reader.vector16()

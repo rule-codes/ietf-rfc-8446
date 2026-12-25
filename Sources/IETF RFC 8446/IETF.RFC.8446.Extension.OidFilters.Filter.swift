@@ -40,6 +40,8 @@ extension IETF.RFC.`8446`.Extension.OidFilters.Filter: Binary.Serializable {
 }
 
 extension IETF.RFC.`8446`.Extension.OidFilters.Filter {
+    var encodedLength: Int { 1 + certificateExtensionOID.count + 2 + certificateExtensionValues.count }
+
     init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
         let oid = try reader.vector8()
         let values = try reader.vector16()

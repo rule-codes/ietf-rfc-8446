@@ -12,7 +12,7 @@ extension IETF.RFC.`8446`.Wire {
     }
 
     static func extensionsBlockLength(_ extensions: [IETF.RFC.`8446`.Extension.Data]) -> Int {
-        extensions.reduce(0) { $0 + 4 + $1.data.count }
+        extensions.reduce(0) { $0 + $1.encodedLength }
     }
 
     static func appendVector8<Buffer: RangeReplaceableCollection>(
@@ -39,25 +39,23 @@ extension IETF.RFC.`8446`.Wire {
         buffer.append(contentsOf: bytes)
     }
 
-    static func appendUInt16List<Element: Binary.Serializable, Buffer: RangeReplaceableCollection>(
+    static func appendUInt16List<Element, Buffer: RangeReplaceableCollection>(
         _ elements: [Element],
         into buffer: inout Buffer
-    ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+    ) where Element: Binary.Serializable & RawRepresentable, Element.RawValue == UInt16, Buffer.Element == Byte {
+        UInt16(elements.count * 2).bytes(into: &buffer, endianness: .big)
         for element in elements {
-            Element.serialize(element, into: &block)
+            Element.serialize(element, into: &buffer)
         }
-        appendVector16(block, into: &buffer)
     }
 
     static func appendExtensions<Buffer: RangeReplaceableCollection>(
         _ extensions: [IETF.RFC.`8446`.Extension.Data],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+        UInt16(extensionsBlockLength(extensions)).bytes(into: &buffer, endianness: .big)
         for ext in extensions {
-            IETF.RFC.`8446`.Extension.Data.serialize(ext, into: &block)
+            IETF.RFC.`8446`.Extension.Data.serialize(ext, into: &buffer)
         }
-        appendVector16(block, into: &buffer)
     }
 }

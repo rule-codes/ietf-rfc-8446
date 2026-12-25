@@ -19,10 +19,14 @@ extension IETF.RFC.`8446`.Handshake.ServerHello.Downgrade {
     }
 
     public init?(random: [Byte]) {
-        guard random.count >= 8 else { return nil }
-        let tail = Array(random.suffix(8))
-        guard let mark = Self.allCases.first(where: { $0.bytes == tail }) else { return nil }
-        self = mark
+        guard random.dropLast().suffix(7).lazy.map(\.underlying).elementsEqual("DOWNGRD".utf8) else {
+            return nil
+        }
+        switch random.last?.underlying {
+        case 0x01: self = .tls1_2
+        case 0x00: self = .tls1_1
+        default: return nil
+        }
     }
 }
 

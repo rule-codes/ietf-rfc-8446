@@ -22,11 +22,10 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var block: [Byte] = []
+        buffer.append(Byte(UInt8(value.versions.count * 2)))
         for version in value.versions {
-            version.serialize(into: &block)
+            version.serialize(into: &buffer)
         }
-        IETF.RFC.`8446`.Wire.appendVector8(block, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(

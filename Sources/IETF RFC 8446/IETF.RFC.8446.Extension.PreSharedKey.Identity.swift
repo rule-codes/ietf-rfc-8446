@@ -37,6 +37,8 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey.Identity: Binary.Serializable {
 }
 
 extension IETF.RFC.`8446`.Extension.PreSharedKey.Identity {
+    var encodedLength: Int { 2 + identity.count + 4 }
+
     init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
         let identity = try reader.vector16()
         let age = try reader.uint32()

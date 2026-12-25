@@ -28,9 +28,10 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-
-        let modeBytes = value.keModes.map { $0.byte }
-        IETF.RFC.`8446`.Wire.appendVector8(modeBytes, into: &buffer)
+        buffer.append(Byte(UInt8(value.keModes.count)))
+        for mode in value.keModes {
+            buffer.append(mode.byte)
+        }
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)

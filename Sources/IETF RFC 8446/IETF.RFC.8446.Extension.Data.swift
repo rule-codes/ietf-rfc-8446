@@ -24,6 +24,8 @@ extension IETF.RFC.`8446`.Extension {
 }
 
 extension IETF.RFC.`8446`.Extension.Data {
+    var encodedLength: Int { 4 + data.count }
+
     init<Payload: IETF.RFC.`8446`.Extension.Payload>(_ payload: Payload) {
         self.init(__unchecked: (), type: Payload.extensionType, data: payload.bytes)
     }

@@ -23,8 +23,8 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey {
                     throw .invalidBinderLength(binder.count)
                 }
             }
-            let identitiesBlock = identities.reduce(0) { $0 + 2 + $1.identity.count + 4 }
-            let bindersBlock = binders.reduce(0) { $0 + 1 + $1.count }
+            let identitiesBlock = identities.reduce(0) { $0 + $1.encodedLength }
+            let bindersBlock = Self.bindersLength(binders)
             let total = 2 + identitiesBlock + 2 + bindersBlock
             guard total <= 0xFFFF else {
                 throw .offeredPsksTooLong(total)
@@ -35,22 +35,27 @@ extension IETF.RFC.`8446`.Extension.PreSharedKey {
     }
 }
 
+extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks {
+    static func bindersLength(_ binders: [[Byte]]) -> Int {
+        binders.reduce(0) { $0 + 1 + $1.count }
+    }
+}
+
 extension IETF.RFC.`8446`.Extension.PreSharedKey.OfferedPsks: Binary.Serializable {
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        var identitiesBlock: [Byte] = []
+        let identitiesLength = value.identities.reduce(0) { $0 + $1.encodedLength }
+        UInt16(identitiesLength).bytes(into: &buffer, endianness: .big)
         for identity in value.identities {
-            IETF.RFC.`8446`.Extension.PreSharedKey.Identity.serialize(identity, into: &identitiesBlock)
+            IETF.RFC.`8446`.Extension.PreSharedKey.Identity.serialize(identity, into: &buffer)
         }
-        IETF.RFC.`8446`.Wire.appendVector16(identitiesBlock, into: &buffer)
 
-        var bindersBlock: [Byte] = []
+        UInt16(bindersLength(value.binders)).bytes(into: &buffer, endianness: .big)
         for binder in value.binders {
-            IETF.RFC.`8446`.Wire.appendVector8(binder, into: &bindersBlock)
+            IETF.RFC.`8446`.Wire.appendVector8(binder, into: &buffer)
         }
-        IETF.RFC.`8446`.Wire.appendVector16(bindersBlock, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(

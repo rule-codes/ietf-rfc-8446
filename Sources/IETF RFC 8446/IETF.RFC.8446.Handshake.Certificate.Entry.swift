@@ -41,6 +41,8 @@ extension IETF.RFC.`8446`.Handshake.Certificate.Entry: Binary.Serializable {
 }
 
 extension IETF.RFC.`8446`.Handshake.Certificate.Entry {
+    var encodedLength: Int { 3 + certificateData.count + 2 + IETF.RFC.`8446`.Wire.extensionsBlockLength(extensions) }
+
     init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
         let data = try reader.vector24()
         let entryExtensions = try reader.extensions()
