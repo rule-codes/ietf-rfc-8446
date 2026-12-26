@@ -136,3 +136,7 @@ extension IETF.RFC.`8446`.Wire.Reader {
         guard isAtEnd else { throw .trailingData(remaining) }
     }
 }
+
+extension IETF.RFC.`8446`.Wire.Reader: Swift.Sendable {}
+extension IETF.RFC.`8446`.Wire.Reader: Swift.Equatable {}
+extension IETF.RFC.`8446`.Wire.Reader: Swift.Hashable {}
