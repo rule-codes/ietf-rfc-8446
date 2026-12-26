@@ -34,9 +34,14 @@ extension IETF.RFC.`8446`.Wire.Reader {
     }
 
     mutating func uint16() throws(IETF.RFC.`8446`.Wire.Error) -> UInt16 {
-        let hi = try byte()
-        let lo = try byte()
-        return (UInt16(hi) << 8) | UInt16(lo)
+        guard remaining >= 2,
+            let value = UInt16(bytes: bytes[index..<index + 2], endianness: .big)
+        else {
+            index = end
+            throw .truncated
+        }
+        index += 2
+        return value
     }
 
     public mutating func uint24() throws(IETF.RFC.`8446`.Wire.Error) -> UInt32 {
@@ -47,11 +52,14 @@ extension IETF.RFC.`8446`.Wire.Reader {
     }
 
     mutating func uint32() throws(IETF.RFC.`8446`.Wire.Error) -> UInt32 {
-        let a = try byte()
-        let b = try byte()
-        let c = try byte()
-        let d = try byte()
-        return (UInt32(a) << 24) | (UInt32(b) << 16) | (UInt32(c) << 8) | UInt32(d)
+        guard remaining >= 4,
+            let value = UInt32(bytes: bytes[index..<index + 4], endianness: .big)
+        else {
+            index = end
+            throw .truncated
+        }
+        index += 4
+        return value
     }
 
     mutating func take(_ count: Int) throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
