@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Record {
 
-    @frozen public enum Limits {}
+    public enum Limits {}
 }
 
 extension IETF.RFC.`8446`.Record.Limits {

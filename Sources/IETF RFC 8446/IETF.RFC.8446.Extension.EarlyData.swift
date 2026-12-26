@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public enum EarlyData {}
+    public enum EarlyData {}
 }
 
 extension IETF.RFC.`8446`.Extension.EarlyData {

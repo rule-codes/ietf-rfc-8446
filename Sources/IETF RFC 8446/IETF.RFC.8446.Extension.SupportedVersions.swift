@@ -1,6 +1,6 @@
 extension IETF.RFC.`8446`.Extension {
 
-    @frozen public enum SupportedVersions {}
+    public enum SupportedVersions {}
 }
 
 extension IETF.RFC.`8446`.Extension.SupportedVersions {

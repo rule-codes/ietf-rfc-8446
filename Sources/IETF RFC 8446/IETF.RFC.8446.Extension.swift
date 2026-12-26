@@ -1,4 +1,4 @@
 extension IETF.RFC.`8446` {
 
-    @frozen public enum Extension {}
+    public enum Extension {}
 }
