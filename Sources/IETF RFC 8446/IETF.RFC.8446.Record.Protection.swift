@@ -34,7 +34,7 @@ extension IETF.RFC.`8446`.Record.Protection {
         bytes.reserveCapacity(IETF.RFC.`8446`.Record.Limits.headerSize)
         bytes.append(IETF.RFC.`8446`.ContentType.applicationData.byte)
         IETF.RFC.`8446`.ProtocolVersion.legacy.serialize(into: &bytes)
-        UInt16(length).bytes(into: &bytes, endianness: .big)
+        IETF.RFC.`8446`.Wire.appendLength16(length, into: &bytes)
         return bytes
     }
 }

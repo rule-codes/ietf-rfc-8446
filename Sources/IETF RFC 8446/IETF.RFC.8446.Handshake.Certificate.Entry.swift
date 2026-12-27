@@ -1,3 +1,4 @@
+import Addition
 public import Binary
 
 extension IETF.RFC.`8446`.Handshake.Certificate {
@@ -41,7 +42,9 @@ extension IETF.RFC.`8446`.Handshake.Certificate.Entry: Binary.Serializable {
 }
 
 extension IETF.RFC.`8446`.Handshake.Certificate.Entry {
-    var encodedLength: Int { 3 + certificateData.count + 2 + IETF.RFC.`8446`.Wire.extensionsBlockLength(extensions) }
+    var encodedLength: Int {
+        Addition.saturating(5 + certificateData.count, IETF.RFC.`8446`.Wire.extensionsBlockLength(extensions))
+    }
 
     init(reading reader: inout IETF.RFC.`8446`.Wire.Reader) throws(IETF.RFC.`8446`.Wire.Error) {
         let data = try reader.vector24()

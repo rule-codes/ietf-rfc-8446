@@ -1,3 +1,4 @@
+import Addition
 public import Binary
 
 extension IETF.RFC.`8446`.KeySchedule {
@@ -24,7 +25,7 @@ extension IETF.RFC.`8446`.KeySchedule {
 
         public init(length: UInt16, label: some StringProtocol, context: [Byte]) throws(Error) {
             var full: [Byte] = []
-            full.reserveCapacity(Self.prefix.count + label.utf8.count)
+            full.reserveCapacity(Addition.saturating(Self.prefix.count, label.utf8.count))
             full.append(contentsOf: Self.prefix)
             full.append(contentsOf: label.utf8.lazy.map(Byte.init(bitPattern:)))
             try self.init(length: length, label: full, context: context)
@@ -34,7 +35,7 @@ extension IETF.RFC.`8446`.KeySchedule {
 
 extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
     static func bytes(length: UInt16, label: some StringProtocol, context: [Byte]) throws(Error) -> [Byte] {
-        let count = prefix.count + label.utf8.count
+        let count = Addition.saturating(prefix.count, label.utf8.count)
         guard (7...255).contains(count) else { throw .invalidLabelLength(count) }
         guard context.count <= 255 else { throw .invalidContextLength(context.count) }
         var bytes: [Byte] = []
@@ -77,7 +78,7 @@ extension IETF.RFC.`8446`.KeySchedule.HkdfLabel: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
         try self.init(length: length, label: label, context: context)

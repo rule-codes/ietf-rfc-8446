@@ -21,38 +21,37 @@ extension IETF.RFC.`8446`.Handshake {
 
 extension IETF.RFC.`8446`.Handshake.Reader {
 
-    public var pending: Int { buffer.count - start }
+    public var pending: Int { buffer.count &- start }
 
     public mutating func append<Bytes: Swift::Sequence>(_ fragment: Bytes)
     where Bytes.Element == Byte {
-        if start > 0, start == buffer.count {
-            buffer.removeAll(keepingCapacity: true)
-            start = 0
-        }
         buffer.append(contentsOf: fragment)
+    }
+
+    @inline(__always)
+    private func byte(_ offset: Int) -> UInt8? {
+        let index = start &+ offset
+        guard index >= 0, index < buffer.count else { return nil }
+        return buffer[index].underlying
     }
 
     public mutating func next() throws(IETF.RFC.`8446`.Handshake.Message.Error)
         -> IETF.RFC.`8446`.Handshake.Message?
     {
-        guard pending >= 4 else { return nil }
-        let rawType = buffer[start].underlying
-        let length =
-            (Int(buffer[start + 1].underlying) << 16)
-            | (Int(buffer[start + 2].underlying) << 8)
-            | Int(buffer[start + 3].underlying)
+        guard let type = byte(0), let high = byte(1), let middle = byte(2), let low = byte(3) else { return nil }
+        let length = (UInt32(high) << 16) | (UInt32(middle) << 8) | UInt32(low)
         guard Cardinal(UInt(length)) <= maximumBodyLength else {
-            throw .bodyTooLong(length)
+            throw .bodyTooLong(Int(length))
         }
-        guard pending >= 4 + length else { return nil }
-        let body = Array(buffer[start + 4..<start + 4 + length])
-        start += 4 + length
+        guard let fragment = IETF.RFC.`8446`.Wire.slice(buffer, from: start &+ 4, count: Int(length)) else { return nil }
+        let body = Array(fragment)
+        start = fragment.endIndex
         if start == buffer.count {
             buffer.removeAll(keepingCapacity: true)
             start = 0
         }
         return try IETF.RFC.`8446`.Handshake.Message(
-            type: IETF.RFC.`8446`.Handshake.MessageType(rawValue: rawType),
+            type: IETF.RFC.`8446`.Handshake.MessageType(rawValue: type),
             body: body
         )
     }

@@ -45,10 +45,7 @@ extension IETF.RFC.`8446`.Extension.Data: Binary.Serializable {
 
         ext.type.serialize(into: &buffer)
 
-        let length = UInt16(ext.data.count)
-        length.bytes(into: &buffer, endianness: .big)
-
-        buffer.append(contentsOf: ext.data)
+        IETF.RFC.`8446`.Wire.appendVector16(ext.data, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)

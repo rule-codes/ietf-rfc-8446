@@ -54,7 +54,7 @@ extension IETF.RFC.`8446`.Handshake.CertificateVerify: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
     }

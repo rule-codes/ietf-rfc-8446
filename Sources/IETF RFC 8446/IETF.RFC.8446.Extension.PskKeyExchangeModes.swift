@@ -28,7 +28,7 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(UInt8(value.keModes.count)))
+        IETF.RFC.`8446`.Wire.appendLength8(value.keModes.count, into: &buffer)
         for mode in value.keModes {
             buffer.append(mode.byte)
         }
@@ -47,7 +47,7 @@ extension IETF.RFC.`8446`.Extension.PskKeyExchangeModes: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
         self = try Self(keModes: keModes)

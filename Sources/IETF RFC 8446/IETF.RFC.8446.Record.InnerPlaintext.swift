@@ -1,3 +1,4 @@
+import Addition
 public import Binary
 public import struct Cardinal.Cardinal
 
@@ -19,7 +20,7 @@ extension IETF.RFC.`8446`.Record {
             guard content.count <= IETF.RFC.`8446`.Record.Limits.maxPlaintextLength else {
                 throw Error.contentTooLarge(content.count)
             }
-            let length = content.count + 1 + Int(clamping: padding)
+            let length = Addition.saturating(content.count + 1, Int(clamping: padding))
             guard length <= IETF.RFC.`8446`.Record.Limits.maxInnerPlaintextLength else {
                 throw Error.tooLarge(length)
             }
@@ -52,7 +53,7 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext: Binary.Serializable {
     ) where Buffer.Element == Byte {
         buffer.append(contentsOf: inner.content)
         buffer.append(inner.type.byte)
-        buffer.append(contentsOf: repeatElement(Byte(0), count: Int(clamping: inner.padding)))
+        buffer.append(contentsOf: repeatElement(Byte(0), count: Int(clamping: UInt(inner.padding))))
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
@@ -61,18 +62,16 @@ extension IETF.RFC.`8446`.Record.InnerPlaintext: Binary.Serializable {
         guard bytes.count <= IETF.RFC.`8446`.Record.Limits.maxInnerPlaintextLength else {
             throw Error.tooLarge(bytes.count)
         }
-        var end = bytes.count
-        while end > 0, bytes[end - 1].underlying == 0 {
-            end -= 1
-        }
-        guard end > 0 else {
+        let padding = bytes.reversed().prefix { $0 == Byte(0) }.count
+        let end = bytes.count &- padding &- 1
+        guard end >= 0, end < bytes.count else {
             throw Error.missingContentType
         }
-        let type = IETF.RFC.`8446`.ContentType(rawValue: bytes[end - 1].underlying)
-        let content = Array(bytes[0..<end - 1])
+        let type = IETF.RFC.`8446`.ContentType(rawValue: bytes[end].underlying)
+        let content = Array(bytes[0..<end])
         if content.isEmpty, type == .handshake || type == .alert {
             throw Error.emptyContent(type)
         }
-        self.init(__unchecked: (), content: content, type: type, padding: Cardinal(UInt(bytes.count - end)))
+        self.init(__unchecked: (), content: content, type: type, padding: Cardinal(UInt(padding)))
     }
 }

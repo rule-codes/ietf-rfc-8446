@@ -12,11 +12,10 @@ extension IETF.RFC.`8446`.Extension {
         }
 
         public init(length: Cardinal) throws(Error) {
-            let count = Int(clamping: length)
-            guard count <= 0xFFFF else {
-                throw Error.invalidPaddingLength(count)
+            guard let count = UInt16(exactly: UInt(length)) else {
+                throw Error.invalidPaddingLength(Int(clamping: length))
             }
-            self.padding = Array(repeating: Byte(0), count: count)
+            self.padding = Array(repeating: Byte(0), count: Int(count))
         }
     }
 }

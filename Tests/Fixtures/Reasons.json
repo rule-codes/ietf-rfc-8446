@@ -1,0 +1,44 @@
+[
+  {
+    "place": "Sources/IETF RFC 8446/IETF.RFC.8446.Record.Protection.swift nonce index",
+    "digest": "2de9a10302d3cb59-a51c36de7cb89c20",
+    "claim": "safe",
+    "reason": "The index is offset + index, with index 0 to 7 and offset writeIV.count - 8. The line `guard writeIV.count >= 8` in this function makes offset at least 0, and nonce is a copy of writeIV that is only written in place, so the index is at most nonce.count - 1. A bounds test in the loop that the tool can see costs 21% more instructions (647 to 784 a call).",
+    "writer": 9832
+  },
+  {
+    "place": "Sources/IETF RFC 8446/IETF.RFC.8446.Record.Protection.swift nonce index",
+    "digest": "e2342fcbd33372b4-a51c36de7cb89c20",
+    "claim": "safe",
+    "reason": "The index is offset + index, with index 0 to 7 and offset writeIV.count - 8. The line `guard writeIV.count >= 8` in this function makes offset at least 0, and nonce is a copy of writeIV that is only written in place, so the index is at most nonce.count - 1. A bounds test in the loop that the tool can see costs 21% more instructions (647 to 784 a call).",
+    "writer": 9832
+  },
+  {
+    "place": "Sources/IETF RFC 8446/IETF.RFC.8446.Wire.Reader.swift IETF.RFC.`8446`.Wire.Reader.uint16 comparison",
+    "digest": "44bf8324af7b8be9",
+    "claim": "unnoticeable",
+    "reason": "last is first &+ 1, one line above, so the two are never equal and `first < last` and `first <= last` give the same answer for every input. The test is there for the one value where the sum wraps.",
+    "writer": 9832
+  },
+  {
+    "place": "Sources/IETF RFC 8446/IETF.RFC.8446.Handshake.CertificateVerify.Context.swift content unseen",
+    "digest": "46e4f5d799c99d4e-b5aab352043c201e",
+    "claim": "safe",
+    "reason": "repeatElement needs a count that is not negative, and the count is the literal 64.",
+    "writer": 9832
+  },
+  {
+    "place": "Sources/IETF RFC 8446/IETF.RFC.8446.Record.InnerPlaintext.swift serialize unseen",
+    "digest": "7a43f4095f30f89f-1903cc4a80d70da5",
+    "claim": "safe",
+    "reason": "repeatElement needs a count that is not negative. The count handed over is Int(clamping:) of a value of type UInt, in this same expression, so it is 0 to Int.max.",
+    "writer": 9832
+  },
+  {
+    "place": "Sources/IETF RFC 8446/IETF.RFC.8446.Record.InnerPlaintext.swift IETF.RFC.`8446`.Record.InnerPlaintext.init comparison",
+    "digest": "9c5764b19d108f92",
+    "claim": "unnoticeable",
+    "reason": "end is bytes.count - padding - 1, one line above, and padding is the count of a prefix, so end is at most bytes.count - 1 and never equal to bytes.count: `<` and `<=` give the same answer for every input.",
+    "writer": 9832
+  }
+]

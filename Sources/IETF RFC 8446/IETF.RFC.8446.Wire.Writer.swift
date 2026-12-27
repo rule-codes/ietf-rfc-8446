@@ -1,3 +1,4 @@
+import Addition
 public import Binary
 
 extension IETF.RFC.`8446`.Wire {
@@ -12,14 +13,32 @@ extension IETF.RFC.`8446`.Wire {
     }
 
     static func extensionsBlockLength(_ extensions: [IETF.RFC.`8446`.Extension.Data]) -> Int {
-        extensions.reduce(0) { $0 + $1.encodedLength }
+        length(of: extensions) { $0.encodedLength }
+    }
+
+    static func length<Element>(of elements: [Element], _ length: (Element) -> Int) -> Int {
+        elements.reduce(0) { Addition.saturating($0, length($1)) }
+    }
+
+    static func appendLength8<Buffer: RangeReplaceableCollection>(
+        _ length: Int,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        buffer.append(Byte(UInt8(truncatingIfNeeded: length)))
+    }
+
+    static func appendLength16<Buffer: RangeReplaceableCollection>(
+        _ length: Int,
+        into buffer: inout Buffer
+    ) where Buffer.Element == Byte {
+        UInt16(truncatingIfNeeded: length).bytes(into: &buffer, endianness: .big)
     }
 
     static func appendVector8<Buffer: RangeReplaceableCollection>(
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(UInt8(bytes.count)))
+        appendLength8(bytes.count, into: &buffer)
         buffer.append(contentsOf: bytes)
     }
 
@@ -27,7 +46,7 @@ extension IETF.RFC.`8446`.Wire {
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        UInt16(bytes.count).bytes(into: &buffer, endianness: .big)
+        appendLength16(bytes.count, into: &buffer)
         buffer.append(contentsOf: bytes)
     }
 
@@ -35,7 +54,7 @@ extension IETF.RFC.`8446`.Wire {
         _ bytes: [Byte],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        appendUInt24(UInt32(bytes.count), into: &buffer)
+        appendUInt24(UInt32(truncatingIfNeeded: bytes.count), into: &buffer)
         buffer.append(contentsOf: bytes)
     }
 
@@ -43,7 +62,7 @@ extension IETF.RFC.`8446`.Wire {
         _ elements: [Element],
         into buffer: inout Buffer
     ) where Element: Binary.Serializable & RawRepresentable, Element.RawValue == UInt16, Buffer.Element == Byte {
-        UInt16(elements.count * 2).bytes(into: &buffer, endianness: .big)
+        appendLength16(elements.count * 2, into: &buffer)
         for element in elements {
             Element.serialize(element, into: &buffer)
         }
@@ -53,7 +72,7 @@ extension IETF.RFC.`8446`.Wire {
         _ extensions: [IETF.RFC.`8446`.Extension.Data],
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        UInt16(extensionsBlockLength(extensions)).bytes(into: &buffer, endianness: .big)
+        appendLength16(extensionsBlockLength(extensions), into: &buffer)
         for ext in extensions {
             IETF.RFC.`8446`.Extension.Data.serialize(ext, into: &buffer)
         }

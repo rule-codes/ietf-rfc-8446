@@ -145,4 +145,111 @@ import Testing
         #expect(IETF.RFC.`8446`.Handshake.KeyUpdate.Error.truncated.description == "TLS KeyUpdate truncated")
         #expect(IETF.RFC.`8446`.Handshake.KeyUpdate.Error.trailingData(3).description == "TLS KeyUpdate has 3 trailing bytes")
     }
+
+    @Test(arguments: [
+        (0, "invalid"),
+        (20, "change_cipher_spec"),
+        (21, "alert"),
+        (22, "handshake"),
+        (23, "application_data"),
+        (24, "heartbeat"),
+        (99, "content_type(99)"),
+    ])
+    func `a content type is described by its name in section 5.1`(rawValue: UInt8, name: String) {
+        #expect(IETF.RFC.`8446`.ContentType(rawValue: rawValue).description == name)
+    }
+
+    @Test(
+        arguments: [
+            (0x1301, "AES-128-GCM", "SHA-256", 16),
+            (0x1302, "AES-256-GCM", "SHA-384", 32),
+            (0x1303, "ChaCha20-Poly1305", "SHA-256", 32),
+            (0x1304, "AES-128-CCM", "SHA-256", 16),
+            (0x1305, "AES-128-CCM-8", "SHA-256", 16),
+            (0x002F, nil, nil, nil),
+        ] as [(UInt16, String?, String?, Int?)]
+    )
+    func `a cipher suite of TLS 1.3 names its algorithms and key length`(rawValue: UInt16, aead: String?, hash: String?, keyLength: Int?) {
+        let suite = IETF.RFC.`8446`.CipherSuite(rawValue: rawValue)
+        #expect(suite.aeadAlgorithm == aead)
+        #expect(suite.hashAlgorithm == hash)
+        #expect(suite.keyLength == keyLength)
+    }
+
+    @Test func `a truncated structure is named`() {
+        #expect(IETF.RFC.`8446`.Extension.CertificateAuthorities.Error.truncated.description == "TLS certificate_authorities truncated")
+        #expect(IETF.RFC.`8446`.Extension.Cookie.Error.truncated.description == "TLS cookie truncated")
+        #expect(IETF.RFC.`8446`.Extension.Data.Error.truncated.description == "TLS extension truncated")
+        #expect(IETF.RFC.`8446`.Extension.KeyShare.Error.truncated.description == "TLS key_share truncated")
+        #expect(IETF.RFC.`8446`.Extension.OidFilters.Error.truncated.description == "TLS oid_filters truncated")
+        #expect(IETF.RFC.`8446`.Extension.PreSharedKey.Error.truncated.description == "TLS pre_shared_key truncated")
+        #expect(IETF.RFC.`8446`.Extension.PskKeyExchangeModes.Error.truncated.description == "TLS psk_key_exchange_modes truncated")
+        #expect(IETF.RFC.`8446`.Extension.SignatureAlgorithms.Error.truncated.description == "TLS signature_algorithms truncated")
+        #expect(IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert.Error.truncated.description == "TLS signature_algorithms_cert truncated")
+        #expect(IETF.RFC.`8446`.Extension.SupportedGroups.Error.truncated.description == "TLS supported_groups truncated")
+        #expect(IETF.RFC.`8446`.Extension.SupportedVersions.Error.truncated.description == "TLS supported_versions truncated")
+        #expect(IETF.RFC.`8446`.Handshake.Certificate.Error.truncated.description == "TLS Certificate truncated")
+        #expect(IETF.RFC.`8446`.Handshake.CertificateRequest.Error.truncated.description == "TLS CertificateRequest truncated")
+        #expect(IETF.RFC.`8446`.Handshake.CertificateVerify.Error.truncated.description == "TLS CertificateVerify truncated")
+        #expect(IETF.RFC.`8446`.Handshake.ClientHello.Error.truncated.description == "TLS ClientHello truncated")
+        #expect(IETF.RFC.`8446`.Handshake.EncryptedExtensions.Error.truncated.description == "TLS EncryptedExtensions truncated")
+        #expect(IETF.RFC.`8446`.Handshake.Message.Error.truncated.description == "TLS handshake message truncated")
+        #expect(IETF.RFC.`8446`.Handshake.NewSessionTicket.Error.truncated.description == "TLS NewSessionTicket truncated")
+        #expect(IETF.RFC.`8446`.Handshake.ServerHello.Error.truncated.description == "TLS ServerHello truncated")
+        #expect(IETF.RFC.`8446`.KeySchedule.HkdfLabel.Error.truncated.description == "TLS HkdfLabel truncated")
+        #expect(IETF.RFC.`8446`.Record.Error.truncated(3).description == "TLS record truncated: 3 bytes")
+    }
+
+    @Test func `a structure with bytes after it is named with their number`() {
+        #expect(IETF.RFC.`8446`.Extension.CertificateAuthorities.Error.trailingData(3).description == "TLS certificate_authorities has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.Cookie.Error.trailingData(3).description == "TLS cookie has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.Data.Error.trailingData(3).description == "TLS extension has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.KeyShare.Error.trailingData(3).description == "TLS key_share has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.OidFilters.Error.trailingData(3).description == "TLS oid_filters has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.PreSharedKey.Error.trailingData(3).description == "TLS pre_shared_key has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.PskKeyExchangeModes.Error.trailingData(3).description == "TLS psk_key_exchange_modes has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.SignatureAlgorithms.Error.trailingData(3).description == "TLS signature_algorithms has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.SignatureAlgorithmsCert.Error.trailingData(3).description == "TLS signature_algorithms_cert has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.SupportedGroups.Error.trailingData(3).description == "TLS supported_groups has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Extension.SupportedVersions.Error.trailingData(3).description == "TLS supported_versions has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.Certificate.Error.trailingData(3).description == "TLS Certificate has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.CertificateRequest.Error.trailingData(3).description == "TLS CertificateRequest has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.CertificateVerify.Error.trailingData(3).description == "TLS CertificateVerify has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.ClientHello.Error.trailingData(3).description == "TLS ClientHello has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.EncryptedExtensions.Error.trailingData(3).description == "TLS EncryptedExtensions has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.NewSessionTicket.Error.trailingData(3).description == "TLS NewSessionTicket has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.Handshake.ServerHello.Error.trailingData(3).description == "TLS ServerHello has 3 trailing bytes")
+        #expect(IETF.RFC.`8446`.KeySchedule.HkdfLabel.Error.trailingData(3).description == "TLS HkdfLabel has 3 trailing bytes")
+    }
+
+    @Test func `a length over its bound is named with the bound`() {
+        #expect(
+            IETF.RFC.`8446`.Handshake.Certificate.Error.entryExtensionsTooLong(65536).description
+                == "TLS CertificateEntry extensions too long: 65536 bytes (max 65535)"
+        )
+        #expect(
+            IETF.RFC.`8446`.Handshake.Certificate.Error.certificateListTooLong(16_777_216).description
+                == "TLS Certificate certificate_list too long: 16777216 bytes"
+        )
+        #expect(
+            IETF.RFC.`8446`.Handshake.CertificateRequest.Error.extensionsTooLong(65536).description
+                == "TLS CertificateRequest extensions too long: 65536 bytes (max 65535)"
+        )
+        #expect(
+            IETF.RFC.`8446`.Handshake.NewSessionTicket.Error.extensionsTooLong(65535).description
+                == "TLS NewSessionTicket extensions too long: 65535 bytes (max 65534)"
+        )
+        #expect(
+            IETF.RFC.`8446`.Handshake.ServerHello.Error.extensionsTooLong(65536).description
+                == "TLS ServerHello extensions too long: 65536 bytes (max 65535)"
+        )
+        #expect(
+            IETF.RFC.`8446`.Handshake.Message.Error.lengthMismatch(2, 1).description
+                == "TLS handshake message length mismatch: declared 2, available 1"
+        )
+        #expect(
+            IETF.RFC.`8446`.Record.InnerPlaintext.Error.contentTooLarge(16385).description
+                == "TLSInnerPlaintext content too large: 16385 bytes (max 16384)"
+        )
+    }
 }

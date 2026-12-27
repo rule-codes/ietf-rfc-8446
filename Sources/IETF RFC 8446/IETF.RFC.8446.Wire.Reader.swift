@@ -23,25 +23,23 @@ extension IETF.RFC.`8446`.Wire {
 }
 
 extension IETF.RFC.`8446`.Wire.Reader {
-    var remaining: Int { end - index }
+    var remaining: Int { end &- index }
 
     var isAtEnd: Bool { index >= end }
 
     mutating func byte() throws(IETF.RFC.`8446`.Wire.Error) -> UInt8 {
-        guard index < end else { throw .truncated }
-        defer { index += 1 }
-        return bytes[index].underlying
+        let first = index
+        guard first >= 0, first < end, first < bytes.count else { throw .truncated }
+        index = first &+ 1
+        return bytes[first].underlying
     }
 
     mutating func uint16() throws(IETF.RFC.`8446`.Wire.Error) -> UInt16 {
-        guard remaining >= 2,
-            let value = UInt16(bytes: bytes[index..<index + 2], endianness: .big)
-        else {
-            index = end
-            throw .truncated
-        }
-        index += 2
-        return value
+        let first = index
+        let last = first &+ 1
+        guard first >= 0, first < last, last < end, last < bytes.count else { throw .truncated }
+        index = last &+ 1
+        return (UInt16(bytes[first].underlying) << 8) | UInt16(bytes[last].underlying)
     }
 
     public mutating func uint24() throws(IETF.RFC.`8446`.Wire.Error) -> UInt32 {
@@ -52,44 +50,37 @@ extension IETF.RFC.`8446`.Wire.Reader {
     }
 
     mutating func uint32() throws(IETF.RFC.`8446`.Wire.Error) -> UInt32 {
-        guard remaining >= 4,
-            let value = UInt32(bytes: bytes[index..<index + 4], endianness: .big)
-        else {
-            index = end
-            throw .truncated
-        }
-        index += 4
-        return value
+        let high = try uint16()
+        let low = try uint16()
+        return (UInt32(high) << 16) | UInt32(low)
     }
 
     mutating func take(_ count: Int) throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
-        guard count >= 0 else { throw .lengthOverflow }
-        guard remaining >= count else { throw .truncated }
-        let slice = bytes[index..<index + count]
-        index += count
-        return Array(slice)
+        let first = index
+        let next = first &+ count
+        guard first >= 0, first <= next, next <= end, next <= bytes.count else { throw .truncated }
+        index = next
+        return Array(bytes[first..<next])
     }
 
     mutating func vector8() throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
-        let count = Int(try byte())
-        return try take(count)
+        try take(Int(try byte()))
     }
 
     mutating func vector16() throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
-        let count = Int(try uint16())
-        return try take(count)
+        try take(Int(try uint16()))
     }
 
     mutating func vector24() throws(IETF.RFC.`8446`.Wire.Error) -> [Byte] {
-        let count = Int(try uint24())
-        return try take(count)
+        try take(Int(try uint24()))
     }
 
     mutating func block(_ count: Int) throws(IETF.RFC.`8446`.Wire.Error) -> Self {
-        guard count >= 0 else { throw .lengthOverflow }
-        guard remaining >= count else { throw .truncated }
-        defer { index += count }
-        return Self(bytes, from: index, to: index + count)
+        let first = index
+        let next = first &+ count
+        guard first <= next, next <= end else { throw .truncated }
+        index = next
+        return Self(bytes, from: first, to: next)
     }
 
     mutating func block8() throws(IETF.RFC.`8446`.Wire.Error) -> Self {

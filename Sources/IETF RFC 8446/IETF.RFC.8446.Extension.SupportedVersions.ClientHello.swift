@@ -22,7 +22,7 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(UInt8(value.versions.count * 2)))
+        IETF.RFC.`8446`.Wire.appendLength8(value.versions.count * 2, into: &buffer)
         for version in value.versions {
             version.serialize(into: &buffer)
         }
@@ -43,7 +43,7 @@ extension IETF.RFC.`8446`.Extension.SupportedVersions.ClientHello: Binary.Serial
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
         try self.init(versions: versions)

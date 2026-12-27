@@ -46,37 +46,25 @@ extension IETF.RFC.`8446`.Record: Binary.Serializable {
 
         record.legacyVersion.serialize(into: &buffer)
 
-        let length = UInt16(record.fragment.count)
-        length.bytes(into: &buffer, endianness: .big)
-
-        buffer.append(contentsOf: record.fragment)
+        IETF.RFC.`8446`.Wire.appendVector16(record.fragment, into: &buffer)
     }
 
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
-        guard bytes.count >= Limits.headerSize else {
-            throw Error.truncated(bytes.count)
+        let wire = Array(bytes)
+        guard wire.count >= 5 else {
+            throw Error.truncated(wire.count)
         }
-
-        let bytes = Array(bytes)
-        func byte(_ offset: Int) -> UInt8 {
-            bytes[offset].underlying
-        }
-
-        self.contentType = IETF.RFC.`8446`.ContentType(rawValue: byte(0))
-        self.legacyVersion = IETF.RFC.`8446`.ProtocolVersion(rawValue: (UInt16(byte(1)) << 8) | UInt16(byte(2)))
-
-        let length = (Int(byte(3)) << 8) | Int(byte(4))
-
+        let length = (UInt16(wire[3].underlying) << 8) | UInt16(wire[4].underlying)
         guard length <= Limits.maxCiphertextLength else {
-            throw Error.fragmentTooLarge(length)
+            throw Error.fragmentTooLarge(Int(length))
         }
-
-        guard bytes.count >= Limits.headerSize + length else {
-            throw Error.truncated(bytes.count)
+        guard let fragment = IETF.RFC.`8446`.Wire.slice(wire, from: Limits.headerSize, count: Int(length)) else {
+            throw Error.truncated(wire.count)
         }
-
-        self.fragment = Array(bytes[Limits.headerSize..<Limits.headerSize + length])
+        self.contentType = IETF.RFC.`8446`.ContentType(rawValue: wire[0].underlying)
+        self.legacyVersion = IETF.RFC.`8446`.ProtocolVersion(major: wire[1].underlying, minor: wire[2].underlying)
+        self.fragment = Array(fragment)
     }
 }
 

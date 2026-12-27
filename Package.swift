@@ -40,6 +40,7 @@ let package = Package(
             branch: "main"
         ),
 
+        .package(url: "https://github.com/rule-codes/addition", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2104", branch: "main"),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
@@ -49,6 +50,7 @@ let package = Package(
             name: "IETF RFC 8446",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
+                .product(name: "Addition", package: "addition"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "ASCII", package: "ascii"),

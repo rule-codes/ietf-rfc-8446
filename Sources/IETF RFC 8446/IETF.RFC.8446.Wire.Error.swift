@@ -4,8 +4,6 @@ extension IETF.RFC.`8446`.Wire {
 
         case truncated
 
-        case lengthOverflow
-
         case trailingData(_ remaining: Int)
     }
 }

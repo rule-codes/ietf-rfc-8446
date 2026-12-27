@@ -7,7 +7,7 @@ extension IETF.RFC.`8446`.Extension.KeyShare {
         public let clientShares: [Entry]
 
         public init(clientShares: [Entry]) throws(IETF.RFC.`8446`.Extension.KeyShare.Error) {
-            let blockLength = clientShares.reduce(0) { $0 + $1.encodedLength }
+            let blockLength = IETF.RFC.`8446`.Wire.length(of: clientShares) { $0.encodedLength }
             guard blockLength <= 0xFFFD else {
                 throw .clientSharesTooLong(blockLength)
             }
@@ -21,8 +21,7 @@ extension IETF.RFC.`8446`.Extension.KeyShare.ClientHello: Binary.Serializable {
         _ value: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        let length = value.clientShares.reduce(0) { $0 + $1.encodedLength }
-        UInt16(length).bytes(into: &buffer, endianness: .big)
+        IETF.RFC.`8446`.Wire.appendLength16(IETF.RFC.`8446`.Wire.length(of: value.clientShares) { $0.encodedLength }, into: &buffer)
         for entry in value.clientShares {
             IETF.RFC.`8446`.Extension.KeyShare.Entry.serialize(entry, into: &buffer)
         }
@@ -43,7 +42,7 @@ extension IETF.RFC.`8446`.Extension.KeyShare.ClientHello: Binary.Serializable {
         } catch {
             switch error {
             case .trailingData(let n): throw .trailingData(n)
-            case .truncated, .lengthOverflow: throw .truncated
+            case .truncated: throw .truncated
             }
         }
         for entry in entries {
