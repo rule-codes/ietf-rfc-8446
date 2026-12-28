@@ -5,9 +5,16 @@ import Testing
 extension IETF.RFC.`8446`.KeySchedule.Witness {
 
     static var sha256: IETF.RFC.`8446`.KeySchedule.Witness {
-        let hmac = IETF.RFC.`2104`.HMAC(.sha256)
-        return IETF.RFC.`8446`.KeySchedule.Witness(
-            hashLength: 32,
+        witness(IETF.RFC.`2104`.HMAC(.sha256), hashLength: 32)
+    }
+
+    static var sha384: IETF.RFC.`8446`.KeySchedule.Witness {
+        witness(IETF.RFC.`2104`.HMAC(.sha384), hashLength: 48)
+    }
+
+    static func witness(_ hmac: IETF.RFC.`2104`.HMAC, hashLength: UInt16) -> IETF.RFC.`8446`.KeySchedule.Witness {
+        IETF.RFC.`8446`.KeySchedule.Witness(
+            hashLength: hashLength,
             hash: { message in
                 hmac.hash(message.map(\.underlying)).map(Byte.init(bitPattern:))
             },

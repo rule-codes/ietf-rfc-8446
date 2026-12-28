@@ -73,7 +73,8 @@ let package = Package(
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Cardinal", package: "cardinal"),
-            ]
+            ],
+            exclude: ["Fixtures"]
         ),
         .testTarget(
             name: "IETF RFC 8446 Standard Library Integration Tests",
