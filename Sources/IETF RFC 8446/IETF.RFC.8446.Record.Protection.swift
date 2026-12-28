@@ -1,4 +1,6 @@
 public import Binary
+internal import CPU
+
 public import struct Cardinal.Cardinal
 
 extension IETF.RFC.`8446`.Record {
@@ -12,6 +14,7 @@ extension IETF.RFC.`8446`.Record.Protection {
         writeIV: [Byte],
         sequenceNumber: UInt64
     ) throws(Error) -> [Byte] {
+        unsafe CPU.Secret.mark(writeIV.span.bytes)
         guard writeIV.count >= 8 else {
             throw Error.writeIVTooShort(writeIV.count)
         }

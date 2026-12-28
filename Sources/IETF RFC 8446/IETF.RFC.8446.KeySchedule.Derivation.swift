@@ -1,4 +1,5 @@
 public import Binary
+internal import CPU
 
 extension IETF.RFC.`8446`.KeySchedule {
 
@@ -7,7 +8,11 @@ extension IETF.RFC.`8446`.KeySchedule {
         salt: [Byte],
         ikm: [Byte]
     ) -> [Byte] {
-        witness.extract(salt, ikm)
+        unsafe CPU.Secret.mark(salt.span.bytes)
+        unsafe CPU.Secret.mark(ikm.span.bytes)
+        let key = witness.extract(salt, ikm)
+        unsafe CPU.Secret.mark(key.span.bytes)
+        return key
     }
 
     public static func expandLabel(
@@ -17,7 +22,10 @@ extension IETF.RFC.`8446`.KeySchedule {
         context: [Byte],
         length: UInt16
     ) throws(HkdfLabel.Error) -> [Byte] {
-        try witness.expand(secret, HkdfLabel.bytes(length: length, label: label, context: context), Int(length))
+        unsafe CPU.Secret.mark(secret.span.bytes)
+        let key = try witness.expand(secret, HkdfLabel.bytes(length: length, label: label, context: context), Int(length))
+        unsafe CPU.Secret.mark(key.span.bytes)
+        return key
     }
 
     public static func deriveSecret(

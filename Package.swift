@@ -42,6 +42,7 @@ let package = Package(
 
         .package(url: "https://github.com/rule-codes/addition", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2104", branch: "main"),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
     ],
@@ -53,6 +54,7 @@ let package = Package(
                 .product(name: "Addition", package: "addition"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "CPU", package: "cpu"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Formatter", package: "formatter"),
             ]
