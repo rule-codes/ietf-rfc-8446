@@ -19,7 +19,7 @@ extension IETF.RFC.`8446`.Handshake.ServerHello.Downgrade {
     }
 
     public init?(random: [Byte]) {
-        guard random.dropLast().suffix(7).lazy.map(\.underlying).elementsEqual("DOWNGRD".utf8) else {
+        guard random.dropLast().suffix(7).lazy.map({ $0.underlying }).elementsEqual("DOWNGRD".utf8) else {
             return nil
         }
         switch random.last?.underlying {
