@@ -14,7 +14,7 @@
                 #expect(message.type == .clientHello)
                 #expect(message.body.count == 5)
 
-                let byteBody: [Byte] = uint8Body.map(Byte.init(bitPattern:))
+                let byteBody: [Byte] = [Byte](bitPatterns: uint8Body)
                 let primaryMessage = try IETF.RFC.`8446`.Handshake.Message(type: .clientHello, body: byteBody)
                 #expect(message == primaryMessage)
             }

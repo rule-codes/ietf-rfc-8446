@@ -56,19 +56,19 @@ extension `IETF.RFC.8446.Record Tests` {
         func `Create TLS record`() throws {
             let record = try IETF.RFC.`8446`.Record(
                 contentType: .handshake,
-                fragment: [1, 2, 3, 4].map(Byte.init(bitPattern:))
+                fragment: [Byte](bitPatterns: [1, 2, 3, 4])
             )
 
             #expect(record.contentType == .handshake)
             #expect(record.legacyVersion == .legacy)
-            #expect(record.fragment == [1, 2, 3, 4].map(Byte.init(bitPattern:)))
+            #expect(record.fragment == [Byte](bitPatterns: [1, 2, 3, 4]))
         }
 
         @Test
         func `Serialize record`() throws {
             let record = try IETF.RFC.`8446`.Record(
                 contentType: .applicationData,
-                fragment: [0x01, 0x02, 0x03].map(Byte.init(bitPattern:))
+                fragment: [Byte](bitPatterns: [0x01, 0x02, 0x03])
             )
 
             var buffer: [Byte] = []
@@ -84,18 +84,18 @@ extension `IETF.RFC.8446.Record Tests` {
 
         @Test
         func `Parse record`() throws {
-            let bytes: [Byte] = [
+            let bytes: [Byte] = [Byte](bitPatterns: [
                 22,
                 0x03, 0x03,
                 0x00, 0x04,
                 1, 2, 3, 4,
-            ].map(Byte.init(bitPattern:))
+            ])
 
             let record = try IETF.RFC.`8446`.Record(binary: bytes)
 
             #expect(record.contentType == .handshake)
             #expect(record.legacyVersion == .tls1_2)
-            #expect(record.fragment == [1, 2, 3, 4].map(Byte.init(bitPattern:)))
+            #expect(record.fragment == [Byte](bitPatterns: [1, 2, 3, 4]))
         }
 
         @Test
@@ -214,7 +214,7 @@ extension `IETF.RFC.8446.Handshake.Message Tests` {
         func `Serialize handshake message`() throws {
             let message = try IETF.RFC.`8446`.Handshake.Message(
                 type: .clientHello,
-                body: [1, 2, 3, 4, 5].map(Byte.init(bitPattern:))
+                body: [Byte](bitPatterns: [1, 2, 3, 4, 5])
             )
 
             var buffer: [Byte] = []
@@ -257,7 +257,7 @@ extension `IETF.RFC.8446.Extension.Data Tests` {
         func `Serialize extension`() throws {
             let ext = try IETF.RFC.`8446`.Extension.Data(
                 type: .serverName,
-                data: [0x00, 0x05, 0x68, 0x65, 0x6C, 0x6C, 0x6F].map(Byte.init(bitPattern:))
+                data: [Byte](bitPatterns: [0x00, 0x05, 0x68, 0x65, 0x6C, 0x6C, 0x6F])
             )
 
             var buffer: [Byte] = []

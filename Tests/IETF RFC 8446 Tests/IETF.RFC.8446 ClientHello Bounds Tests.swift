@@ -11,7 +11,7 @@ extension `IETF.RFC.8446.Handshake.ClientHello Tests` {
             for _ in 0..<suites { bytes += [0x13, 0x01] }
             bytes += [UInt8(compression)] + [UInt8](repeating: 0, count: compression)
             bytes += [0x00, 0x00]
-            return bytes.map { Byte($0) }
+            return [Byte](bitPatterns: bytes)
         }
 
         @Test

@@ -45,9 +45,9 @@ extension `IETF.RFC.8446.Extension Tests` {
 
         @Test
         func `non-empty lists still parse`() throws {
-            _ = try IETF.RFC.`8446`.Extension.SupportedGroups(binary: [0, 2, 0, 0x1D].map { Byte($0) })
-            _ = try IETF.RFC.`8446`.Extension.PskKeyExchangeModes(binary: [1, 1].map { Byte($0) })
-            _ = try IETF.RFC.`8446`.Extension.Cookie(binary: [0, 1, 0xAB].map { Byte($0) })
+            _ = try IETF.RFC.`8446`.Extension.SupportedGroups(binary: [Byte](bitPatterns: [0, 2, 0, 0x1D]))
+            _ = try IETF.RFC.`8446`.Extension.PskKeyExchangeModes(binary: [Byte](bitPatterns: [1, 1]))
+            _ = try IETF.RFC.`8446`.Extension.Cookie(binary: [Byte](bitPatterns: [0, 1, 0xAB]))
         }
     }
 }

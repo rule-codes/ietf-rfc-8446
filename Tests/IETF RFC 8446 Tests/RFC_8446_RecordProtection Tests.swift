@@ -95,7 +95,7 @@ extension `IETF.RFC.8446.Record.Protection Tests` {
             let record = try IETF.RFC.`8446`.Record(encryptedRecord: sealed)
             #expect(record.contentType == .applicationData)
             #expect(record.legacyVersion == .tls1_2)
-            let aad = try IETF.RFC.`8446`.Record.Protection.additionalData(length: Cardinal(UInt(sealed.count)))
+            let aad = try IETF.RFC.`8446`.Record.Protection.additionalData(length: Cardinal(counting: sealed))
             #expect(Array(record.bytes.prefix(5)) == aad)
             #expect(try IETF.RFC.`8446`.Record(binary: record.bytes) == record)
         }
@@ -185,7 +185,7 @@ extension `IETF.RFC.8446.Handshake.CertificateVerify.Context Tests` {
             let hash = witness.hash(transcript)
             let content = IETF.RFC.`8446`.Handshake.CertificateVerify.content(.server, transcriptHash: hash)
 
-            let context = Array("TLS 1.3, server CertificateVerify".utf8).map { Byte($0) }
+            let context = [Byte](utf8: "TLS 1.3, server CertificateVerify")
             #expect(content.count == 64 + 33 + 1 + 32)
             #expect(Array(content.prefix(64)) == [Byte](repeating: Byte(0x20), count: 64))
             #expect(Array(content[64..<97]) == context)
@@ -196,7 +196,7 @@ extension `IETF.RFC.8446.Handshake.CertificateVerify.Context Tests` {
         @Test
         func `client context string`() {
             let content = IETF.RFC.`8446`.Handshake.CertificateVerify.content(.client, transcriptHash: [])
-            let context = Array("TLS 1.3, client CertificateVerify".utf8).map { Byte($0) }
+            let context = [Byte](utf8: "TLS 1.3, client CertificateVerify")
             #expect(content == [Byte](repeating: Byte(0x20), count: 64) + context + [Byte(0)])
         }
     }

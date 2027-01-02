@@ -169,12 +169,12 @@ import Testing
         #expect(try IETF.RFC.`8446`.Record(binary: record.bytes) == record)
         #expect(throws: IETF.RFC.`8446`.Record.Error.fragmentTooLarge(16641)) { try IETF.RFC.`8446`.Record(encryptedRecord: Self.filler(16641)) }
         #expect(throws: IETF.RFC.`8446`.Record.Error.fragmentTooLarge(16641)) {
-            try IETF.RFC.`8446`.Record(binary: [23, 3, 3, 0x41, 1].map { Byte($0) } + Self.filler(16641))
+            try IETF.RFC.`8446`.Record(binary: [Byte](bitPatterns: [23, 3, 3, 0x41, 1]) + Self.filler(16641))
         }
     }
 
     @Test func `a record of only a header has an empty fragment`() throws {
-        #expect(try IETF.RFC.`8446`.Record(binary: [23, 3, 3, 0, 0].map { Byte($0) }).fragment.isEmpty)
+        #expect(try IETF.RFC.`8446`.Record(binary: [Byte](bitPatterns: [23, 3, 3, 0, 0])).fragment.isEmpty)
     }
 
     @Test func `an inner plaintext holds 16385 bytes`() throws {

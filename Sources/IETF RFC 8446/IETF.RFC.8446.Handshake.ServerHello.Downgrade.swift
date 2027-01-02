@@ -15,7 +15,7 @@ extension IETF.RFC.`8446`.Handshake.ServerHello.Downgrade {
             case .tls1_1: 0x00
             }
         let octets: [UInt8] = [0x44, 0x4F, 0x57, 0x4E, 0x47, 0x52, 0x44, last]
-        return octets.map { Byte($0) }
+        return [Byte](bitPatterns: octets)
     }
 
     public init?(random: [Byte]) {

@@ -6,7 +6,7 @@
 
         @_disfavoredOverload
         public init(type: IETF.RFC.`8446`.ExtensionType, data: [UInt8]) throws(Error) {
-            try self.init(type: type, data: data.map(Byte.init(bitPattern:)))
+            try self.init(type: type, data: [Byte](bitPatterns: data))
         }
     }
 #endif

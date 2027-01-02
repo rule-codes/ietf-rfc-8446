@@ -14,7 +14,7 @@
                 #expect(ext.type == .serverName)
                 #expect(ext.data.count == 7)
 
-                let byteData: [Byte] = uint8Data.map(Byte.init(bitPattern:))
+                let byteData: [Byte] = [Byte](bitPatterns: uint8Data)
                 let primaryExt = try IETF.RFC.`8446`.Extension.Data(type: .serverName, data: byteData)
                 #expect(ext == primaryExt)
             }

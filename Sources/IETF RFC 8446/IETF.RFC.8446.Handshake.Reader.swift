@@ -11,10 +11,10 @@ extension IETF.RFC.`8446`.Handshake {
 
         public let maximumBodyLength: Cardinal
 
-        public init(maximumBodyLength: Cardinal = Cardinal(0xFF_FFFF as UInt)) {
+        public init(maximumBodyLength: Cardinal = 0xFF_FFFF) {
             self.buffer = []
             self.start = 0
-            self.maximumBodyLength = min(maximumBodyLength, Cardinal(0xFF_FFFF as UInt))
+            self.maximumBodyLength = min(maximumBodyLength, Cardinal(0xFF_FFFF))
         }
     }
 }

@@ -27,7 +27,7 @@ extension IETF.RFC.`8446`.KeySchedule {
             var full: [Byte] = []
             full.reserveCapacity(Addition.saturating(Self.prefix.count, label.utf8.count))
             full.append(contentsOf: Self.prefix)
-            full.append(contentsOf: label.utf8.lazy.map(Byte.init(bitPattern:)))
+            full.append(utf8: label)
             try self.init(length: length, label: full, context: context)
         }
     }
@@ -43,7 +43,7 @@ extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
         length.bytes(into: &bytes, endianness: .big)
         bytes.append(Byte(UInt8(count)))
         bytes.append(contentsOf: prefix)
-        bytes.append(contentsOf: label.utf8.lazy.map(Byte.init(bitPattern:)))
+        bytes.append(utf8: label)
         bytes.append(Byte(UInt8(context.count)))
         bytes.append(contentsOf: context)
         return bytes
@@ -51,7 +51,7 @@ extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
 }
 
 extension IETF.RFC.`8446`.KeySchedule.HkdfLabel {
-    public static let prefix: [Byte] = "tls13 ".utf8.map(Byte.init(bitPattern:))
+    public static let prefix: [Byte] = [Byte](utf8: "tls13 ")
 }
 
 extension IETF.RFC.`8446`.KeySchedule.HkdfLabel: Binary.Serializable {

@@ -16,7 +16,7 @@
                 #expect(record.legacyVersion == .legacy)
                 #expect(record.fragment.count == 4)
 
-                let byteFragment: [Byte] = uint8Fragment.map(Byte.init(bitPattern:))
+                let byteFragment: [Byte] = [Byte](bitPatterns: uint8Fragment)
                 let primaryRecord = try IETF.RFC.`8446`.Record(contentType: .handshake, fragment: byteFragment)
                 #expect(record == primaryRecord)
             }
